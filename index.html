@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Φωνητική δοκιμή · Studio Demo</title>
+  <style>
+    :root{font:16px/1.5 system-ui,sans-serif;color:#142e35;background:#edf3f2;--ink:#123b40;--teal:#086960;--line:#c3d6d3}
+    *{box-sizing:border-box}
+    body{margin:0} main{max-width:980px;margin:auto;padding:28px 20px 45px}
+    .hero{border-radius:20px;background:var(--ink);color:#fff;padding:clamp(22px,4vw,36px);margin-bottom:18px}
+    .eyebrow{font-size:.77rem;letter-spacing:.11em;font-weight:750;color:#9be9d2}
+    h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.13;margin:10px 0}
+    h2{font-size:1.2rem;margin:0 0 14px} p{margin:8px 0}
+    .hero p{color:#d8eae7}.grid{display:grid;grid-template-columns: minmax(0,.8fr) minmax(0,1.35fr);gap:16px;align-items:start}
+    section{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+    .step{color:var(--teal);font-size:.78rem;font-weight:750;letter-spacing:.06em;margin-bottom:4px}
+    label{display:block;font-weight:650;font-size:.92rem;margin:12px 0 5px}
+    button,input{font:inherit;border:1px solid #9ab6b1;border-radius:9px;min-height:44px;padding:8px 12px}
+    input{width:100%;min-width:0;background:#fff;color:inherit}input:disabled{background:#f0f3f2;color:#435b5b}
+    button{cursor:pointer;background:white;color:var(--ink);font-weight:650}button:disabled{opacity:.55;cursor:not-allowed}
+    .primary{background:var(--teal);border-color:var(--teal);color:white}
+    button:focus-visible,input:focus-visible{outline:3px solid #bf5b11;outline-offset:2px}
+    .actions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 6px}
+    .status{font-size:.87rem;color:#395759}.status.warn{color:#843809}
+    .booking{margin-top:18px;background:#edf6f3;padding:11px 13px;border-left:4px solid #45867c}
+    .booking strong{display:block}.booking.done{background:#d9f4e3;border-color:#228047}
+    .sample{font-size:.94rem;color:#375355}
+    .trace{list-style:none;padding:0;margin:13px 0;border-top:1px solid var(--line);max-height:20em;overflow:auto}
+    .trace li{border-bottom:1px solid var(--line);padding:10px 2px;overflow-wrap:anywhere}
+    .trace strong{display:block;color:var(--teal);font-size:.8rem}
+    .formrow{display:flex;gap:6px;align-items:stretch}.formrow input{flex:1}
+    .foot{font-size:.84rem;color:#45605f;margin-top:16px}
+    @media(max-width:680px){main{padding:12px 10px 28px}.grid{grid-template-columns:1fr}.hero{border-radius:14px}section{padding:16px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">GEARUP &nbsp;/&nbsp; VOICE LAB</div>
+    <h1>Κλείσε ένα δοκιμαστικό ραντεβού με τη φωνή σου</h1>
+    <p>Ένα κομμωτήριο, μία διαθέσιμη ώρα και ένας ψηφιακός βοηθός που μιλά ελληνικά.</p>
+  </header>
+  <div class="grid">
+    <section>
+      <div class="step">01 &nbsp; / &nbsp; ΕΠΙΧΕΙΡΗΣΗ</div>
+      <h2>Η διαθεσιμότητα του κομμωτή</h2>
+      <p>Studio Demo · Κούρεμα, 30 λεπτά</p>
+      <label for="day">Ημερομηνία</label><input id="day" type="date" required>
+      <label for="time">Ελεύθερη ώρα έναρξης</label><input id="time" type="time" value="15:00" required>
+      <div id="booking" class="booking" aria-live="polite">
+        <strong id="stage">Διαθέσιμο ραντεβού</strong><span id="slot"></span>
+      </div>
+      <div class="actions"><button id="reset" type="button">Νέα δοκιμή</button></div>
+      <p class="status">Οι αλλαγές αφορούν μόνο αυτή τη σελίδα. Η ανανέωση ξεκινά νέα δοκιμή.</p>
+    </section>
+    <section>
+      <div class="step">02 &nbsp; / &nbsp; ΠΕΛΑΤΗΣ</div>
+      <h2>Μίλησε με τον βοηθό</h2>
+      <p class="sample">Πάτησε «Μίλησε» και πες <b>«Έχεις κενό για κούρεμα;»</b>. Άκου την πρόταση και πάτησε πάλι το μικρόφωνο για να απαντήσεις <b>«Ναι, κλείσ’ το»</b>.</p>
+      <div class="actions">
+        <button id="mic" class="primary" type="button">🎙 Μίλησε</button>
+        <button id="replay" type="button" disabled>Άκου ξανά</button>
+      </div>
+      <p class="status" id="micStatus" role="status"></p>
+      <p class="status" id="audioStatus" role="status"></p>
+      <ul class="trace" id="dialog" aria-label="Διάλογος" aria-live="polite"></ul>
+      <form id="form">
+        <label for="words">Ή γράψε αυτό που θα έλεγες</label>
+        <div class="formrow"><input id="words" maxlength="240" autocomplete="off" placeholder="π.χ. Θέλω ένα ραντεβού"><button id="send">Αποστολή</button></div>
+      </form>
+    </section>
+  </div>
+  <p class="foot">Πρωτότυπο περιορισμένου διαλόγου, όχι τηλεφωνική κλήση ή πραγματική κράτηση. Με το μικρόφωνο ο browser ενδέχεται να χρησιμοποιεί τη δική του online υπηρεσία αναγνώρισης. Χρησιμοποίησε μόνο δοκιμαστικές φράσεις, όχι προσωπικά στοιχεία. Η σελίδα δεν αποθηκεύει ηχογράφηση και δεν χρειάζεται κλειδί API.</p>
+  <noscript>Χρειάζεται ενεργοποιημένη JavaScript για τη δοκιμή.</noscript>
+</main>
+<script>
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const synth = window.speechSynthesis;
+  const voiceOut = !!(synth && window.SpeechSynthesisUtterance);
+  const micAvailable = !!(Recognition && window.isSecureContext);
+  const idleMic = micAvailable ? "Έτοιμο. Κάθε πάτημα ακούει μία φράση." :
+    (!window.isSecureContext ? "Το μικρόφωνο χρειάζεται HTTPS ή localhost. Μπορείς να γράψεις παρακάτω." :
+      "Αυτός ο browser δεν προσφέρει αναγνώριση φωνής. Δοκίμασε Chrome ή γράψε παρακάτω.");
+  let state = "ready", active = null, lastReply = "", speaking = null;
+  const localISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const now = new Date(), tomorrow = new Date(now);
+  tomorrow.setDate(now.getDate()+1);
+  $("day").value=localISO(tomorrow);
+  $("day").min=localISO(now);
+  function status(id, text, warn=false) {
+    $(id).textContent=text;
+    $(id).classList.toggle("warn",warn);
+  }
+  function selected() {
+    const v=new Date(`${$("day").value}T${$("time").value}`);
+    return Number.isNaN(v.getTime()) ? null : v;
+  }
+  function label(d) {
+    const day = new Intl.DateTimeFormat("el-GR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d);
+    return `${day}, στις ${$("time").value}`;
+  }
+  function render() {
+    const d=selected();
+    $("slot").textContent=d ? label(d) : "Όρισε ημερομηνία και ώρα.";
+    $("stage").textContent={ready:"Διαθέσιμο ραντεβού",offered:"Περιμένει επιβεβαίωση",booked:"✓ Επιβεβαιωμένο ραντεβού"}[state];
+    $("booking").classList.toggle("done",state==="booked");
+    $("day").disabled=$("time").disabled=state!=="ready" || !!active;
+    $("replay").disabled=!lastReply || !voiceOut || !!active;
+    $("mic").disabled=!micAvailable;
+    $("mic").textContent=active ? "Ακύρωση ακρόασης" : "🎙 Μίλησε";
+    $("send").disabled=$("words").disabled=!!active;
+  }
+  function readySlot() {
+    const d=selected();
+    if(d && d>new Date()) return d;
+    state="ready";render();
+    status("micStatus","Όρισε μια μελλοντική ημερομηνία και ώρα πριν συνεχίσεις.",true);
+    return null;
+  }
+  function line(who, text) {
+    const item=document.createElement("li"), tag=document.createElement("strong");
+    tag.textContent=who;item.append(tag,document.createTextNode(text));
+    $("dialog").append(item);$("dialog").scrollTop=$("dialog").scrollHeight;
+  }
+  function greekVoice() {
+    return voiceOut && synth.getVoices().find(v=>/^el(?:[-_]|$)/i.test(v.lang));
+  }
+  function voiceInfo() {
+    const v=greekVoice();
+    status("audioStatus",!voiceOut ? "Δεν υπάρχει εκφώνηση σε αυτόν τον browser. Οι απαντήσεις εμφανίζονται γραπτά." :
+      v ? `Ελληνική φωνή: ${v.name}.` : "Δεν εντοπίστηκε ακόμη ελληνική φωνή. Θα ζητηθεί εκφώνηση el-GR από το σύστημα· η απάντηση φαίνεται και γραπτά.",!v);
+  }
+  function silence() {
+    speaking=null;
+    if(voiceOut) synth.cancel();
+  }
+  function speak(text) {
+    if(!voiceOut) return;
+    silence();
+    const u=new SpeechSynthesisUtterance(text), v=greekVoice();
+    u.lang="el-GR";if(v) u.voice=v;
+    speaking=u;
+    u.onend=()=>{if(speaking===u) speaking=null;};
+    u.onerror=e=>{
+      if(speaking!==u) return;
+      speaking=null;
+      status("audioStatus",`Δεν ολοκληρώθηκε η εκφώνηση (${e.error}). Πάτησε «Άκου ξανά» ή διάβασε την απάντηση.`,true);
+    };
+    synth.speak(u);
+  }
+  function reply(text) {
+    lastReply=text;line("Βοηθός",text);render();speak(text);
+  }
+  const normalize = s => s.toLocaleLowerCase("el").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/ς/g,"σ").replace(/[^\p{L}\d]+/gu," ").trim().replace(/\s+/g," ");
+  const yes=new Set(["ναι","ναι κλεισ το","κλεισ το","να κλειστει","ναι επιβεβαιωνω","επιβεβαιωνω","ναι παρακαλω","ναι με εξυπηρετει","με εξυπηρετει","ναι ενταξει","ναι κλειστο","κλειστο"]);
+  const no=new Set(["οχι","οχι ευχαριστω","δεν θελω","ακυρο","αστο","μην το κλεισεισ"]);
+  function handle(text,who) {
+    line(who,text);
+    const t=normalize(text);
+    if(state==="booked") {reply("Το δοκιμαστικό ραντεβού έχει ήδη κλειστεί. Για να ξεκινήσεις από την αρχή πάτησε «Νέα δοκιμή».");return;}
+    const d=readySlot();if(!d) return;
+    const when=label(d);
+    if(state==="offered" && yes.has(t)) {
+      state="booked";reply(`Έκλεισα το δοκιμαστικό σου ραντεβού για κούρεμα: ${when}.`);return;
+    }
+    if(no.has(t)) {
+      state="ready";reply("Δεν έγινε κράτηση. Το ραντεβού παραμένει ελεύθερο.");return;
+    }
+    if(/αργοτερα|νωριτερα|αλλη ωρα|αλλη μερα|οχι |ομωσ|αλλα /.test(t)) {
+      reply(`Στη δοκιμή υπάρχει μόνο αυτό το κενό: ${when}. Δεν έκλεισα ραντεβού. Αν το θέλεις, ${state==="offered" ? "πες «ναι»" : "ζήτησέ μου ραντεβού"}.`);return;
+    }
+    if(/ραντεβου|κουρεμα|κουρευ|κενο|κλεισω|διαθεσιμ|ελευθερ/.test(t)) {
+      state="offered";reply(`Το διαθέσιμο ραντεβού για κούρεμα είναι ${when}. Να το κλείσω;`);return;
+    }
+    reply(state==="offered" ? `Δεν είμαι σίγουρος ότι σε κατάλαβα. Για ${when}, πες «ναι» για επιβεβαίωση ή «όχι».` :
+      "Μπορώ να σε βοηθήσω να κλείσεις κούρεμα. Πες μου «Έχεις κενό για κούρεμα;».");
+  }
+  function abortMic() {
+    if(!active) return;
+    const old=active;active=null;old.abort();render();
+  }
+  const errors={
+    "not-allowed":"Δεν δόθηκε άδεια μικροφώνου. Επίτρεψέ το στις ρυθμίσεις της σελίδας.",
+    "service-not-allowed":"Η υπηρεσία αναγνώρισης δεν επιτρέπεται από τον browser ή την πολιτική της συσκευής.",
+    "audio-capture":"Δεν βρέθηκε διαθέσιμο μικρόφωνο.",
+    "no-speech":"Δεν ακούστηκε ομιλία. Πάτησε πάλι «Μίλησε».",
+    "network":"Η υπηρεσία αναγνώρισης δεν απαντά. Έλεγξε τη σύνδεση ή δοκίμασε άλλο δίκτυο.",
+    "language-not-supported":"Η ελληνική αναγνώριση δεν υποστηρίζεται σε αυτή τη συσκευή."
+  };
+  $("mic").onclick=()=>{
+    if(active) {abortMic();status("micStatus","Η ακρόαση ακυρώθηκε.");return;}
+    if(!micAvailable || (state!=="booked" && !readySlot())) return;
+    silence();
+    let rec;
+    try {rec=new Recognition();} catch(err) {status("micStatus",`Δεν άνοιξε η υπηρεσία φωνής (${err.name}). Δοκίμασε με κείμενο.`,true);return;}
+    active=rec;render();rec.lang="el-GR";rec.interimResults=false;rec.continuous=false;
+    let heard="",failed=false;
+    status("micStatus","Ανοίγει το μικρόφωνο… Αν σου ζητηθεί, επίτρεψε τη χρήση του.");
+    rec.onstart=()=>{if(active===rec)status("micStatus","Ακούω… Μίλησε και κάνε μια μικρή παύση.");};
+    rec.onresult=e=>{
+      if(active!==rec) return;
+      heard=Array.from(e.results).filter(r=>r.isFinal).map(r=>r[0].transcript.trim()).join(" ").trim();
+    };
+    rec.onerror=e=>{
+      if(active!==rec) return;
+      failed=true;status("micStatus",`${errors[e.error] || `Σφάλμα αναγνώρισης (${e.error}).`} Μπορείς επίσης να γράψεις παρακάτω.`,true);
+    };
+    rec.onend=()=>{
+      if(active!==rec) return;
+      active=null;render();
+      if(failed) return;
+      if(!heard) {status("micStatus","Δεν αναγνωρίστηκε φράση. Δοκίμασε ξανά ή γράψε παρακάτω.",true);return;}
+      status("micStatus",idleMic);handle(heard,"Τι άκουσε ο browser");
+    };
+    try {rec.start();} catch(err) {active=null;render();status("micStatus",`Δεν ξεκίνησε η ακρόαση (${err.name}). Δοκίμασε ξανά ή γράψε παρακάτω.`,true);}
+  };
+  $("form").onsubmit=e=>{
+    e.preventDefault();const text=$("words").value.trim();
+    if(!text || active) return;
+    $("words").value="";handle(text,"Τι έγραψες");
+  };
+  $("replay").onclick=()=>speak(lastReply);
+  $("reset").onclick=()=>{
+    abortMic();silence();state="ready";lastReply="";$("words").value="";$("dialog").replaceChildren();
+    status("micStatus",idleMic,!micAvailable);voiceInfo();render();
+  };
+  for(const id of ["day","time"]) $(id).addEventListener("input",()=>{
+    silence();lastReply="";status("micStatus",idleMic,!micAvailable);render();
+  });
+  if(voiceOut) synth.addEventListener("voiceschanged",voiceInfo);
+  window.addEventListener("pagehide",()=>{abortMic();silence();});
+  status("micStatus",idleMic,!micAvailable);voiceInfo();render();
+</script>
+</body>
+</html>
