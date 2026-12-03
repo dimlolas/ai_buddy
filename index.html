@@ -1,240 +1,3137 @@
 <!doctype html>
-<html lang="el">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>Φωνητική δοκιμή · Studio Demo</title>
-  <style>
-    :root{font:16px/1.5 system-ui,sans-serif;color:#142e35;background:#edf3f2;--ink:#123b40;--teal:#086960;--line:#c3d6d3}
-    *{box-sizing:border-box}
-    body{margin:0} main{max-width:980px;margin:auto;padding:28px 20px 45px}
-    .hero{border-radius:20px;background:var(--ink);color:#fff;padding:clamp(22px,4vw,36px);margin-bottom:18px}
-    .eyebrow{font-size:.77rem;letter-spacing:.11em;font-weight:750;color:#9be9d2}
-    h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.13;margin:10px 0}
-    h2{font-size:1.2rem;margin:0 0 14px} p{margin:8px 0}
-    .hero p{color:#d8eae7}.grid{display:grid;grid-template-columns: minmax(0,.8fr) minmax(0,1.35fr);gap:16px;align-items:start}
-    section{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
-    .step{color:var(--teal);font-size:.78rem;font-weight:750;letter-spacing:.06em;margin-bottom:4px}
-    label{display:block;font-weight:650;font-size:.92rem;margin:12px 0 5px}
-    button,input{font:inherit;border:1px solid #9ab6b1;border-radius:9px;min-height:44px;padding:8px 12px}
-    input{width:100%;min-width:0;background:#fff;color:inherit}input:disabled{background:#f0f3f2;color:#435b5b}
-    button{cursor:pointer;background:white;color:var(--ink);font-weight:650}button:disabled{opacity:.55;cursor:not-allowed}
-    .primary{background:var(--teal);border-color:var(--teal);color:white}
-    button:focus-visible,input:focus-visible{outline:3px solid #bf5b11;outline-offset:2px}
-    .actions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 6px}
-    .status{font-size:.87rem;color:#395759}.status.warn{color:#843809}
-    .booking{margin-top:18px;background:#edf6f3;padding:11px 13px;border-left:4px solid #45867c}
-    .booking strong{display:block}.booking.done{background:#d9f4e3;border-color:#228047}
-    .sample{font-size:.94rem;color:#375355}
-    .trace{list-style:none;padding:0;margin:13px 0;border-top:1px solid var(--line);max-height:20em;overflow:auto}
-    .trace li{border-bottom:1px solid var(--line);padding:10px 2px;overflow-wrap:anywhere}
-    .trace strong{display:block;color:var(--teal);font-size:.8rem}
-    .formrow{display:flex;gap:6px;align-items:stretch}.formrow input{flex:1}
-    .foot{font-size:.84rem;color:#45605f;margin-top:16px}
-    @media(max-width:680px){main{padding:12px 10px 28px}.grid{grid-template-columns:1fr}.hero{border-radius:14px}section{padding:16px}}
-  </style>
-</head>
-<body>
-<main>
-  <header class="hero">
-    <div class="eyebrow">GEARUP &nbsp;/&nbsp; VOICE LAB</div>
-    <h1>Κλείσε ένα δοκιμαστικό ραντεβού με τη φωνή σου</h1>
-    <p>Ένα κομμωτήριο, μία διαθέσιμη ώρα και ένας ψηφιακός βοηθός που μιλά ελληνικά.</p>
-  </header>
-  <div class="grid">
-    <section>
-      <div class="step">01 &nbsp; / &nbsp; ΕΠΙΧΕΙΡΗΣΗ</div>
-      <h2>Η διαθεσιμότητα του κομμωτή</h2>
-      <p>Studio Demo · Κούρεμα, 30 λεπτά</p>
-      <label for="day">Ημερομηνία</label><input id="day" type="date" required>
-      <label for="time">Ελεύθερη ώρα έναρξης</label><input id="time" type="time" value="15:00" required>
-      <div id="booking" class="booking" aria-live="polite">
-        <strong id="stage">Διαθέσιμο ραντεβού</strong><span id="slot"></span>
-      </div>
-      <div class="actions"><button id="reset" type="button">Νέα δοκιμή</button></div>
-      <p class="status">Οι αλλαγές αφορούν μόνο αυτή τη σελίδα. Η ανανέωση ξεκινά νέα δοκιμή.</p>
-    </section>
-    <section>
-      <div class="step">02 &nbsp; / &nbsp; ΠΕΛΑΤΗΣ</div>
-      <h2>Μίλησε με τον βοηθό</h2>
-      <p class="sample">Πάτησε «Μίλησε» και πες <b>«Έχεις κενό για κούρεμα;»</b>. Άκου την πρόταση και πάτησε πάλι το μικρόφωνο για να απαντήσεις <b>«Ναι, κλείσ’ το»</b>.</p>
-      <div class="actions">
-        <button id="mic" class="primary" type="button">🎙 Μίλησε</button>
-        <button id="replay" type="button" disabled>Άκου ξανά</button>
-      </div>
-      <p class="status" id="micStatus" role="status"></p>
-      <p class="status" id="audioStatus" role="status"></p>
-      <ul class="trace" id="dialog" aria-label="Διάλογος" aria-live="polite"></ul>
-      <form id="form">
-        <label for="words">Ή γράψε αυτό που θα έλεγες</label>
-        <div class="formrow"><input id="words" maxlength="240" autocomplete="off" placeholder="π.χ. Θέλω ένα ραντεβού"><button id="send">Αποστολή</button></div>
-      </form>
-    </section>
+<html lang="el"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f0">
+<title>Écho Studio — Ο φωνητικός βοηθός της επιχείρησής σου</title>
+<style>
+:root {
+  --paper:#f6f5f0; --surface:#fffefa; --ink:#191a20; --muted:#585c64; --rule:#cfcec6;
+  --accent:#2149bb; --navy:#101c3a; --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --display:Georgia,"Times New Roman","DejaVu Serif",serif;
+  font:16px/1.58 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper);
+}
+*{box-sizing:border-box} body{margin:0} [hidden]{display:none!important}.sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.shell{width:min(100%,1440px);padding-inline:clamp(20px,5vw,84px);margin:auto}
+button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:disabled,input:disabled{opacity:.52;cursor:not-allowed}
+:focus-visible{outline:3px solid #3475ff;outline-offset:3px} button{touch-action:manipulation}
+h1,h2,h3,p,figure,blockquote,dl,dd{margin:0} h1,h2,h3,legend{line-height:1.13;text-wrap:balance} p{color:var(--muted)}
+.mast{border-bottom:1px solid var(--rule)} .mast-inner{min-height:77px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{border:0;background:none;display:inline-flex;align-items:center;gap:4px;padding:0;font:700 33px/1 var(--display);letter-spacing:-.08em}
+.brand>span:last-child{font:500 14px/1 system-ui;letter-spacing:-.04em;margin:8px 0 0 5px}
+.brandmark{display:flex;align-items:center;gap:3px;transform:skew(-12deg);margin-right:8px;height:29px}
+.brandmark i{width:4px;height:13px;border-radius:4px;background:var(--accent)} .brandmark i:nth-child(2){height:27px}.brandmark i:nth-child(3){height:21px}
+nav{display:flex;align-self:stretch;align-items:stretch;gap:clamp(10px,2.1vw,34px)} nav button{border:0;border-bottom:2px solid transparent;background:transparent;padding:4px 0 0;color:var(--muted);font-size:.87rem;font-weight:600}
+nav button[aria-current=page]{border-color:var(--accent);color:var(--ink)} nav button:hover,.text-btn:hover{color:var(--accent)}
+.edition,.eyebrow,.stage-label,.overline,.hero-meta,.timer,.kicker,.pill,.badge,.step-label{font:600 .69rem/1.45 var(--mono);letter-spacing:.085em}
+.edition,.eyebrow,.buttons,.btn,.call-actions,.console-top,.card-head,.chips,.inline,.story,.cue-tabs,.hero-meta,footer,.steps{display:flex;align-items:center}
+.edition{gap:8px;letter-spacing:.015em}.edition b{font-size:.63rem;border:1px solid var(--rule);padding:2px 5px;border-radius:4px}
+.edition i,.darkpill i{width:7px;height:7px;background:#1f755c;border-radius:50%;display:inline-block}
+.view{padding-top:clamp(22px,3vw,44px);animation:reveal .34s ease-out} .eyebrow{gap:10px;color:var(--accent)}
+.rule{width:27px;height:2px;background:currentColor} .hero{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(20px,4vw,70px);align-items:stretch}
+.hero-copy{align-self:center;padding:clamp(15px,3vw,48px) 0}
+.hero h1{font-size:clamp(3rem,5.05vw,4.85rem);line-height:1.08;letter-spacing:-.074em;font-weight:620;margin:26px 0 19px;text-wrap:initial}
+.hero h1 em{font:italic 1.03em/1.09 var(--display);letter-spacing:-.066em;color:var(--accent)}
+.hero-copy p{font-size:clamp(1rem,1.4vw,1.19rem);max-width:39ch;line-height:1.63}
+.buttons,.call-actions{gap:12px;flex-wrap:wrap}.hero .buttons{margin-top:27px;gap:18px}
+.btn{justify-content:center;gap:8px;border:1px solid transparent;border-radius:7px;min-height:46px;padding:11px 20px;font-size:.9rem;font-weight:650;line-height:1.4;transition:background .15s,transform .15s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}.primary,.ink{color:white;background:var(--accent)}.primary:hover,.ink:hover{background:#193a9c}
+.text-btn{border:0;border-bottom:1px solid currentColor;padding:5px 0;background:none;color:var(--ink);font-size:.87rem;font-weight:650}.text-btn span{margin-left:5px}
+.icon{width:19px;height:19px}.light{background:#fff;color:var(--navy)}.danger{color:white;background:#9c3244}.outline{background:transparent;border-color:var(--rule)}
+.hero-meta{margin-top:30px;color:var(--muted);font-size:.7rem;letter-spacing:.015em;gap:10px}.hero-meta span{width:20px;height:1px;background:var(--rule)}
+.soundstage,.agent-pass,.console,.agenda,.focus-plan{background:var(--navy);color:#fafbff}
+.soundstage{position:relative;isolation:isolate;overflow:hidden;border-radius:13px;min-height:clamp(368px,33vw,456px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2.2vw,32px);background:radial-gradient(ellipse at 68% 57%,#587dca 0%,#3458a4 23%,#1c336e 51%,#111b36 87%)}
+.soundstage:before,.monitor-grid{content:"";position:absolute;inset:0;background-image:linear-gradient(#c0d3ff13 1px,transparent 1px),linear-gradient(90deg,#c0d3ff13 1px,transparent 1px);background-size:27px 27px;pointer-events:none}
+.soundstage:after{content:"";position:absolute;z-index:-1;inset:78% 0 0;background:linear-gradient(178deg,#738ac680,#263a63 27%,#08152d);border-top:1px solid #c0d3ff50}
+.halo{position:absolute;width:60%;aspect-ratio:1;border:1px solid #c4deff48;border-radius:50%;top:46%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 22px #bdcfff0a,0 0 0 23px #dce7ff1c,0 0 0 58px #668aff04,0 0 0 59px #b1c8ff12}
+.hardware{position:absolute;width:86%;height:91%;top:1%;left:7%;filter:drop-shadow(8px 8px 7px #05133765)}
+.soundstage .hardware,.soundstage .halo{transition:scale .7s ease-out}.soundstage:hover .hardware{scale:1.035}.soundstage:hover .halo{scale:1.025}
+.stage-label,figcaption,.card-head,.console-top,.activity-row,.agent-pass dl>div,.agenda li{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stage-label,figcaption{position:relative;z-index:1}.stage-label{font-size:.65rem;letter-spacing:.14em;color:#dce7ff}.stage-label b{font-weight:500;opacity:.8}
+figcaption{align-items:flex-end}.overline,.kicker{display:block;color:#b5c6e7}.overline{font-size:.65rem}figcaption strong{font:500 1.23rem/1.3 var(--display);display:block;margin-top:3px}.wave{color:#c1ddff;width:80px;height:32px}
+.story{gap:clamp(22px,6vw,90px);align-items:stretch;margin-top:clamp(28px,4vw,58px);border-block:1px solid var(--rule);padding:clamp(24px,3vw,42px) 0}.story>div{flex:1;min-width:0}.story>div+div{border-left:1px solid var(--rule);padding-left:clamp(20px,4vw,58px)}
+.story h2,.section-title h2{font:500 clamp(2.05rem,3.8vw,3.7rem)/1.15 var(--display);letter-spacing:-.055em;margin:8px 0}
+.story h2{font-size:clamp(1.7rem,2.6vw,2.6rem)}.cue-tabs{gap:4px;flex-wrap:wrap;margin-top:18px}.cue-tabs button{font:600 .76rem/1.4 system-ui;background:transparent;border:1px solid var(--rule);border-radius:20px;padding:8px 12px}.cue-tabs button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.cue{align-content:center}.cue .overline{color:var(--accent)}.cue blockquote{font:italic clamp(1.28rem,2.05vw,1.95rem)/1.35 var(--display);letter-spacing:-.025em;margin-top:10px;max-width:35ch}
+.section-title{padding:5px 0 clamp(20px,2.6vw,34px);max-width:82ch}.section-title p{max-width:70ch}
+.split,.call-grid,.dash-lower{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,.84fr);gap:clamp(14px,2vw,28px);align-items:start}
+.card,.features article,.agent-pass,.agenda,.console{border-radius:12px;padding:clamp(20px,2.6vw,36px);min-width:0}.card,.features article{background:var(--surface);border:1px solid var(--rule)}
+h3,.card h3{font-size:1.4rem;letter-spacing:-.045em;font-weight:640}.card h3,.agenda h3{margin:9px 0 12px}.card>p{margin:8px 0}.lower{margin-top:20px}
+.agent-pass{background:radial-gradient(at right top,#3156a4,transparent 67%),var(--navy);overflow:hidden}
+.seal{margin:26px 0 21px;border:1px solid #aebfe461;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;font:italic 50px/1 var(--display);color:#d8e6ff;box-shadow:inset 0 0 0 5px #8caee21a}
+.agent-pass h3{font:italic clamp(1.8rem,3vw,3rem)/1.16 var(--display);overflow-wrap:anywhere;letter-spacing:-.045em;margin:5px 0 24px}.agent-pass dl>div{padding:11px 0;border-top:1px solid #ffffff36;font-size:.86rem}.agent-pass dt,.agent-pass small{color:#c1cde3}.agent-pass dd{font-weight:600;text-align:right}.agent-pass small{display:block;margin-top:14px;font-size:.74rem}
+.steps{gap:6px;margin-bottom:26px}.steps span{flex:1;background:#e1e2dd;height:3px}.steps .filled{background:var(--accent)}.step-label{color:var(--accent);padding-right:8px}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:clamp(1.34rem,2vw,1.8rem);font-weight:640;letter-spacing:-.045em;margin:0 0 9px}fieldset p{margin-bottom:20px}
+label{display:block;font-weight:620;font-size:.86rem;margin:14px 0 5px}input,select{width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #babab4;border-radius:6px;color:var(--ink);background:#fffefa}label input,label select{display:block;margin-top:5px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.quote{background:#ecf0f8;border-left:3px solid var(--accent);padding:16px 20px;margin-top:18px;color:var(--ink);font-family:var(--display);font-size:1.16rem}.warn{color:#923e30;font-size:.87rem;margin:18px 0}
+.call-grid{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);align-items:stretch}.console{display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 32%,#28457a,#131e36 72%);position:relative;overflow:hidden}
+.console-top{width:100%;font-size:.73rem;color:#c3d0e7}.darkpill{display:inline-flex;align-items:center;gap:8px}.darkpill i{background:#98baff}.timer{font-variant-numeric:tabular-nums}
+.monitor{position:relative;display:grid;place-items:center;width:min(100%,320px);height:124px;margin:17px auto 10px;isolation:isolate;overflow:hidden}.monitor-grid{mask-image:radial-gradient(ellipse at center,#000 30%,transparent 73%);background-size:16px 16px}
+.monitor .wave{width:79%;height:78px;filter:drop-shadow(0 0 9px #67b7ff);transform:scaleY(.45);transition:transform .35s}.monitor span{position:absolute;bottom:2px;font:500 .56rem var(--mono);letter-spacing:.22em;color:#b2c2df}
+.console[data-phase=listening] .wave,.console[data-phase=speaking] .wave{animation:modulate .8s alternate infinite ease-in-out}.console[data-phase=listening] .wave{color:#97eece}.caller h3{font:500 clamp(1.8rem,3.1vw,2.8rem)/1.2 var(--display);margin:7px 0;overflow-wrap:anywhere}#phase{color:#d6e5ff;font-size:.91rem}
+.call-actions{justify-content:center;margin:15px 0}.call-actions .btn{min-width:152px}.voice-info,.voice-alert{font-size:.76rem;line-height:1.5;color:#b8c5dd;max-width:47ch}.voice-alert:not(:empty){border-top:1px solid #ffffff26;color:#ffe1a3;padding-top:8px;margin-top:8px}
+.conversation{display:flex;flex-direction:column}.badge{display:inline-block;border:1px solid var(--rule);color:var(--muted);border-radius:3px;padding:3px 6px;font-size:.62rem}.conversation ol{display:flex;flex-direction:column;gap:8px;overflow:auto;list-style:none;padding:6px 2px;margin:0;min-height:85px;height:183px;flex:1 1 183px}.conversation li{align-self:flex-start;border-radius:2px 12px 12px 12px;background:#edf0f7;max-width:92%;padding:10px 13px;font-size:.92rem;overflow-wrap:anywhere}
+.conversation li b{font-size:.72rem;display:block;color:var(--accent)}.conversation li.user{align-self:flex-end;background:#e6ece3;border-radius:12px 2px 12px 12px}.conversation li.user b{color:#3a6246}.conversation form{border-top:1px solid var(--rule);margin-top:8px}.inline{gap:7px}.inline input{flex:1}.fine{font-size:.77rem}summary{cursor:pointer;font-weight:650}
+.chips{gap:5px;flex-wrap:wrap}.chips span{padding:4px 8px;background:#f0f0ea;border-radius:3px;color:#44474d;font-size:.81rem}#slotSummary{font-size:.85rem;margin:14px 0}.card #qr svg{display:block;width:min(240px,100%);height:auto;margin:15px auto}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.metrics{gap:0;border-block:1px solid var(--rule)}.metrics article{background:none;border:0;border-radius:0;padding-block:20px}.metrics article+article{border-left:1px solid var(--rule)}.metrics strong{display:block;font:500 clamp(2.5rem,5vw,4.6rem)/1.1 var(--display);letter-spacing:-.06em;margin:10px 0}
+.agenda{background:#e5eaf2;color:var(--navy)}.agenda .overline{color:var(--accent)}.agenda p{font-size:.85rem}.agenda ul{list-style:none;padding:0;margin:13px 0 0}.agenda li{padding:9px 0;border-top:1px solid #a9b5ca;font-size:.86rem}.agenda li b{font:700 .95rem var(--mono)}.activity-row{border-top:1px solid var(--rule);padding:12px 0;font-size:.87rem}.activity-row>*{min-width:0;overflow-wrap:anywhere}.activity-row span{color:var(--muted)}
+.pricing article{display:flex;flex-direction:column;align-items:flex-start}.pricing h3{font:500 2rem var(--display);margin:25px 0 10px;letter-spacing:-.045em}.pricing p{font-size:.95rem}.pricing ul{margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);width:100%;list-style:none;font-size:.88rem}.pricing li{padding:5px 0}.pricing li:before{content:"+";margin-right:10px;color:var(--accent)}.price{margin-top:24px;font:500 clamp(1.85rem,3vw,3rem) var(--display);letter-spacing:-.055em}.price small{font:500 .81rem system-ui;letter-spacing:0}
+.pricing .focus-plan{background:var(--navy);border-color:var(--navy)}.focus-plan p,.focus-plan .badge,.focus-plan li:before{color:#c5d4eb}.focus-plan .badge,.focus-plan ul{border-color:#52617d}.pricing .text-btn{margin-top:auto;padding-top:20px}
+footer{justify-content:space-between;gap:18px;margin:clamp(30px,5vw,75px) 0 0;border-top:1px solid var(--rule);padding:19px 0 26px;color:var(--muted);font-size:.75rem}footer b{white-space:nowrap;font:700 1.1rem var(--display);color:var(--ink);letter-spacing:-.055em}
+@keyframes reveal{from{transform:translateY(4px)}to{transform:none}}@keyframes modulate{from{transform:scaleY(.42)}to{transform:scaleY(1)}}
+@media(max-width:900px){.edition{display:none}.mast-inner{min-height:65px}.shell{padding-inline:clamp(17px,3.5vw,34px)}.hero{gap:18px}.hero h1{font-size:clamp(2.5rem,5.25vw,3.1rem)}.hero .buttons{gap:10px}.hero-meta{margin-top:18px}.soundstage{min-height:336px}.split,.call-grid,.dash-lower{gap:12px}}
+@media(max-width:680px){
+  .mast-inner{display:block;padding-top:12px}.brand{font-size:27px}.brandmark{height:24px}nav{gap:0;justify-content:space-between;overflow:auto}nav button{min-height:44px;white-space:nowrap;font-size:.76rem;padding:10px 2px}
+  .view{padding-top:16px}.hero,.split,.call-grid,.dash-lower,.features{grid-template-columns:1fr}.hero{gap:14px}.hero-copy{padding:9px 0 2px}.hero h1{font-size:clamp(2.55rem,9.3vw,3.85rem);margin:14px 0 10px}.hero .buttons{margin-top:16px}.hero-meta{display:none}.hero-copy p{font-size:1rem}
+  .soundstage{min-width:0;width:100%;height:clamp(218px,61vw,315px);min-height:0}.hardware{height:90%;top:-2%;left:13%}.halo{width:48%;left:56%}.story{display:block;margin-top:22px}.story>div+div{border:0;border-top:1px solid var(--rule);padding:18px 0 0;margin-top:18px}.cue{min-height:100px}.cue-tabs{margin-top:10px}
+  .agent-pass .seal{float:right;width:52px;height:52px;font-size:34px;margin:15px 0 6px}.agent-pass .overline{margin-top:20px}.agent-pass h3{margin-bottom:15px}.stage-label{font-size:.6rem}
+  .console{padding:18px}.monitor{height:87px;margin:6px auto}.monitor .wave{height:55px}.conversation ol{flex-basis:160px}.features.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.metrics article{padding:12px 7px}.metrics p{font-size:.75rem}.metrics .eyebrow{font-size:.56rem;letter-spacing:0}.metrics strong{font-size:2.55rem}
+  .btn{padding-inline:14px}.section-title h2{font-size:2.2rem}.section-title p{font-size:.94rem}.hero-copy .text-btn{font-size:.8rem}footer{align-items:flex-start}
+}
+@media(max-width:359px){.shell{padding-inline:13px}nav button{font-size:.72rem;padding-inline:0}.fields{gap:6px}.inline .btn{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.caption{min-height:3.2em;max-width:44ch;margin:10px auto 0;font:italic 500 clamp(1rem,1.5vw,1.18rem)/1.5 var(--display);color:#eef3ff;transition:opacity .2s}.caption:empty{opacity:0}.caption[data-who=user]{color:#b6f3d6;font-style:normal;font-family:system-ui}.caption[data-who=user]:not(:empty):before{content:"Εσείς · ";font:600 .7rem var(--mono);letter-spacing:.08em;color:#8fd9b6}
+.glass{background:#ffffff14;color:#fff;border-color:#ffffff4d}.console[data-phase=thinking] .wave{animation:modulate .35s alternate infinite}.console[data-phase=paused] .wave{opacity:.35}
+.sms{margin:10px 0 0;padding:12px 14px;border-radius:14px 14px 14px 3px;background:#e9f4ec;border:1px solid #bcd9c4}.sms .overline{color:#2c6b45}.sms p{color:#1d3a27;font-size:.88rem;margin-top:4px}
+
+</style>
+</head><body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <linearGradient id="steel"><stop stop-color="#192237"/><stop offset=".08" stop-color="#8197b7"/><stop offset=".18" stop-color="#f6fafc"/><stop offset=".31" stop-color="#a9b9cf"/><stop offset=".54" stop-color="#e0e7eb"/><stop offset=".75" stop-color="#7e8ba0"/><stop offset=".94" stop-color="#34445e"/><stop offset="1" stop-color="#c1d9e8"/></linearGradient>
+  <linearGradient id="grill" x2=".95" y2=".3"><stop stop-color="#52637d"/><stop offset=".14" stop-color="#ecf1f5"/><stop offset=".33" stop-color="#a9b8cb"/><stop offset=".68" stop-color="#7285a2"/><stop offset="1" stop-color="#202b45"/></linearGradient>
+  <linearGradient id="axis"><stop stop-color="#354c79"/><stop offset=".27" stop-color="#ecf4ff"/><stop offset=".5" stop-color="#98aecb"/><stop offset="1" stop-color="#465b90"/></linearGradient>
+  <pattern id="weave" width="5" height="4.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M0 .2 2.5 2 5 .2M0 2.3 2.5 4.1 5 2.3" stroke="#1b2436" fill="none" stroke-width="1"/><path d="m0 1 2.5 1.7L5 1" stroke="#e1e9fa" opacity=".6" stroke-width=".55" fill="none"/></pattern>
+  <symbol id="mic" viewBox="0 0 360 340">
+    <ellipse cx="169" cy="315" rx="85" ry="9" fill="#060c2d" opacity=".6"/>
+    <ellipse cx="165" cy="308" rx="52" ry="9" fill="#1e2a41"/><ellipse cx="165" cy="306" rx="52" ry="7" fill="url(#steel)" stroke="#97accb"/>
+    <path d="M158 251h14v54q-7 3-14 0z" fill="url(#axis)"/>
+    <g transform="rotate(13 186 171)">
+      <rect x="134" y="45" width="101" height="170" rx="49" fill="url(#grill)" stroke="#d3dce6" stroke-width="1.3"/>
+      <rect x="136" y="47" width="97" height="163" rx="47" fill="url(#weave)"/>
+      <path d="M137 119q42 11 96 0v8q-45 12-96 0z" fill="url(#steel)"/>
+      <path d="M136 165q46 9 97 0l-2 36q-1 35-45 36t-48-35z" fill="url(#steel)" stroke="#93a6bc"/>
+      <path d="M137 168q44 10 95 0" fill="none" stroke="#f4f8fc" stroke-width="2"/>
+      <rect x="168" y="185" width="32" height="17" rx="4" fill="#26354a" stroke="#b6c6d6"/>
+      <g stroke="#c1e3ff" stroke-width="2" stroke-linecap="round"><path d="M177 192v4m4-8v10m4-8v7m4-5v3"/></g>
+      <path d="M118 177v38q0 41 66 41t66-41v-38" fill="none" stroke="#27364d" stroke-width="14" stroke-linecap="round"/>
+      <path d="M117 175v39q0 38 66 38t66-38v-39" fill="none" stroke="url(#axis)" stroke-width="9" stroke-linecap="round"/>
+      <g fill="url(#steel)" stroke="#41516c"><rect x="112" y="174" width="27" height="13" rx="5"/><rect x="230" y="174" width="26" height="13" rx="5"/></g>
+    </g>
+  </symbol>
+  <symbol id="wave" viewBox="0 0 96 32"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 14v4m5-7v10m5-14v18m5-11v4m5-16v28m5-22v16m5-13v10m5-16v22m5-14v6m5-12v18m5-25v32m5-22v12m5-16v20m5-15v10m5-9v8m5-16v24m5-18v12m5-9v6m5-5v4"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="m7 3 3 4-2 3a13 13 0 0 0 6 6l3-2 4 3c-1 4-3 5-6 4A21 21 0 0 1 3 9C2 6 3 4 7 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header class="mast"><div class="shell mast-inner">
+  <button class="brand" data-go="home" aria-label="Écho Studio — Αρχική"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>écho<span>studio</span></button>
+  <nav aria-label="Ενότητες"><button data-go="home">Αρχική</button><button data-go="setup">Ρύθμιση</button><button data-go="call">Live demo</button><button data-go="dash">Dashboard</button><button data-go="plans">Πακέτα</button></nav>
+  <span class="edition"><i></i> Studio edition <b>03</b></span>
+</div></header>
+<main class="shell">
+<section id="home" class="view">
+  <div class="hero">
+    <div class="hero-copy"><div class="eyebrow"><span class="rule"></span> BUSINESS AI CALL AGENT</div>
+      <h1>Εσύ δουλεύεις.<br><em>Η Écho απαντά.</em></h1>
+      <p>Όσο φροντίζεις τον πελάτη στην καρέκλα σου, ο φωνητικός βοηθός βρίσκει ώρα για τον επόμενο.</p>
+      <div class="buttons"><button class="btn primary" data-go="call"><svg class="icon"><use href="#phone"/></svg> Κάνε μια κλήση</button><button class="text-btn" data-go="setup">Ρύθμισε τον βοηθό <span>↗</span></button></div>
+      <div class="hero-meta">Διαδραστική παρουσίαση <span></span> Ελληνική φωνή</div>
+    </div>
+    <figure class="soundstage"><div class="stage-label"><span>ÉCHO AUDIO LAB</span><b>FIG. 01</b></div>
+      <div class="halo" aria-hidden="true"></div><svg class="hardware" viewBox="0 0 360 340" aria-hidden="true"><use href="#mic"/></svg>
+      <figcaption><div><span class="overline">VOICE MODEL / EL</span><strong>Η φωνή του studio</strong></div><svg class="wave" aria-hidden="true"><use href="#wave"/></svg></figcaption>
+    </figure>
   </div>
-  <p class="foot">Πρωτότυπο περιορισμένου διαλόγου, όχι τηλεφωνική κλήση ή πραγματική κράτηση. Με το μικρόφωνο ο browser ενδέχεται να χρησιμοποιεί τη δική του online υπηρεσία αναγνώρισης. Χρησιμοποίησε μόνο δοκιμαστικές φράσεις, όχι προσωπικά στοιχεία. Η σελίδα δεν αποθηκεύει ηχογράφηση και δεν χρειάζεται κλειδί API.</p>
-  <noscript>Χρειάζεται ενεργοποιημένη JavaScript για τη δοκιμή.</noscript>
-</main>
+  <section class="story" aria-labelledby="storytitle"><div><div class="eyebrow"><span class="rule"></span> ΕΝΔΕΙΚΤΙΚΟΣ ΔΙΑΛΟΓΟΣ</div><h2 id="storytitle">Μέσα σε μια κλήση.</h2>
+    <div class="cue-tabs" aria-label="Αποσπάσματα"><button data-cue="0" aria-pressed="true">01 Υποδοχή</button><button data-cue="1" aria-pressed="false">02 Πρόταση</button><button data-cue="2" aria-pressed="false">03 Κράτηση</button></div></div>
+    <div class="cue" aria-live="polite"><span class="overline" id="cueLabel">01 / ΒΟΗΘΟΣ</span><blockquote id="cueText">«Καλωσήρθατε στο Studio Iris. Πώς μπορώ να σας βοηθήσω;»</blockquote></div>
+  </section>
+</section>
+<section id="setup" class="view" hidden>
+  <div class="section-title"><div class="eyebrow">01 / AGENT BUILDER</div><h2>Το δικό σου studio.</h2><p>Τέσσερα βήματα. Καμία τεχνική ρύθμιση.</p></div>
+  <div class="split"><div class="card">
+    <div id="steps" class="steps" aria-label="Πρόοδος ρύθμισης"></div>
+    <form id="wizard">
+      <fieldset><legend>Πώς λέγεται η επιχείρησή σου;</legend>
+        <p>Ο βοηθός θα υποδέχεται τους πελάτες με αυτή την επωνυμία.</p>
+        <label>Επωνυμία κομμωτηρίου<input id="biz" required maxlength="45" value="Studio Iris"></label>
+        <label>Διεύθυνση για την επίδειξη<input id="address" required maxlength="85" value="Αθηνάς 12, Αθήνα"></label>
+      </fieldset>
+      <fieldset hidden><legend>Τι μπορεί να κλείσει ο πελάτης;</legend>
+        <p>Διάλεξε την υπηρεσία του demo. Η διάρκειά της και η τιμή της θα είναι διαθέσιμες στον διάλογο.</p>
+        <label>Υπηρεσία<select id="service"><option>Κούρεμα</option><option>Χτένισμα</option><option>Βαφή</option></select></label>
+        <div class="fields"><label>Διάρκεια (λεπτά)<input id="duration" type="number" min="5" max="180" required value="30"></label>
+        <label>Ενδεικτική τιμή (€)<input id="price" type="number" min="0" max="500" step=".5" required value="25"></label></div>
+      </fieldset>
+      <fieldset hidden><legend>Πότε υπάρχει διαθεσιμότητα;</legend>
+        <p>Ο βοηθός θα προτείνει μόνο αυτές τις ώρες. Βάλε έως τέσσερις — έτσι μπορείς να ζητήσεις «κάτι αργότερα» ή «πιο νωρίς».</p>
+        <label>Ημερομηνία<input id="day" type="date" required></label>
+        <div class="fields"><label>Ώρα 1<input id="first" type="time" required></label>
+        <label>Ώρα 2<input id="second" type="time"></label>
+        <label>Ώρα 3<input id="third" type="time"></label>
+        <label>Ώρα 4<input id="fourth" type="time"></label></div>
+      </fieldset>
+      <fieldset hidden><legend>Έτοιμος για την πρώτη κλήση;</legend>
+        <label>Ύφος υποδοχής<select id="tone"><option value="warm">Ζεστό και φιλικό</option><option value="formal">Τυπικό και επαγγελματικό</option></select></label>
+        <p class="quote" id="welcomePreview"></p><p id="review"></p>
+      </fieldset>
+      <p id="setupError" class="warn" role="alert"></p>
+      <div class="buttons"><button type="button" class="btn outline" id="back">Πίσω</button><button type="submit" class="btn ink" id="next">Συνέχεια →</button></div>
+    </form>
+  </div><aside class="agent-pass"><div class="stage-label"><span>AGENT PROFILE</span><b>EL / GR</b></div>
+    <div class="seal" aria-hidden="true">é</div><p class="overline">ΨΗΦΙΑΚΗ ΥΠΟΔΟΧΗ</p><h3 id="passName">Studio Iris</h3>
+    <dl><div><dt>Υπηρεσία</dt><dd id="passService"></dd></div><div><dt>Διαθέσιμες ώρες</dt><dd id="passSlots"></dd></div></dl>
+    <small>Προεπισκόπηση · Ενημερώνεται όσο γράφεις.</small></aside></div>
+</section>
+<section id="call" class="view" hidden>
+  <div class="section-title"><div class="eyebrow">02 / LIVE EXPERIENCE</div><h2>Το δωμάτιο κλήσης.</h2><p>Μια συνομιλία στον browser, όχι τηλεφωνική κλήση. Ένα πάτημα ξεκινά τον διάλογο.</p></div>
+  <div class="call-grid"><div class="console" id="console">
+    <div class="console-top"><span class="pill darkpill"><i></i> VOICE CHANNEL</span><span class="timer" id="timer">00:00</span></div>
+    <div class="monitor" aria-hidden="true"><div class="monitor-grid"></div><svg viewBox="0 0 96 32" class="wave"><use href="#wave"/></svg><span>VOICE MONITOR</span></div>
+    <div class="caller"><div class="kicker">ΨΗΦΙΑΚΗ ΥΠΟΔΟΧΗ</div><h3 id="callBiz"></h3><div id="phase" role="status">Έτοιμο για κλήση</div></div>
+    <p id="caption" class="caption" aria-live="off"></p>
+    <div class="call-actions"><button class="btn light" id="dial"><svg class="icon"><use href="#phone"/></svg> Κλήση</button><button class="btn glass" id="barge" hidden>Διακοπή — θα μιλήσω</button><button class="btn light" id="resume" hidden>Συνέχεια</button><button class="btn danger" id="hang" hidden>Τερματισμός</button></div>
+    <p id="voiceInfo" class="voice-info"></p><p id="warning" class="voice-alert" role="status"></p>
+  </div><div class="card conversation">
+    <div class="card-head"><div class="eyebrow">LIVE TRANSCRIPT</div><span class="badge">EL</span></div>
+    <h3>Η συνομιλία σου</h3><p id="emptyTalk">Μόλις καλέσεις, θα δεις εδώ τον χαιρετισμό και ακριβώς τι αναγνώρισε ο browser.</p>
+    <ol id="log" aria-live="polite" aria-label="Διάλογος"></ol>
+    <form id="textForm"><label for="words">Εναλλακτικά, απάντησε με κείμενο</label><div class="inline"><input id="words" maxlength="240" placeholder="Γράψε την απάντησή σου"><button class="btn ink">Αποστολή</button></div></form>
+    <div id="sms" class="sms" hidden><div class="overline">SMS ΣΤΟΝ ΠΕΛΑΤΗ · ΠΡΟΣΟΜΟΙΩΣΗ</div><p id="smsText"></p></div>
+    <p class="fine">Μίλα όταν δεις «Σας ακούω». Χρησιμοποίησε μόνο δοκιμαστικά στοιχεία — δεν αποστέλλεται SMS.</p>
+  </div></div>
+  <div class="split lower"><div class="card"><div class="eyebrow">TRY SAYING</div><h3>Μίλα όπως σε μια κανονική κλήση.</h3>
+    <div class="chips"><span>«Θα ήθελα ένα ραντεβού για αύριο»</span><span>«Τι ώρες έχετε;»</span><span>«Μήπως κάτι πιο αργά;»</span><span>«Στις πεντέμισι»</span><span>«Πόσο κοστίζει;»</span><span>«Πού βρίσκεστε;»</span><span>«Είστε άνθρωπος;»</span><span>«Θέλω να ακυρώσω το ραντεβού μου»</span></div>
+    <p id="slotSummary"></p><button class="text-btn" data-go="setup">Αλλαγή ρυθμίσεων →</button></div>
+    <details class="card" id="share"><summary>Δοκιμή σε κινητό · QR ↗</summary><p>Σκάναρε για να ανοίξεις απευθείας την κλήση με την ίδια ρύθμιση. Κάθε συσκευή έχει ανεξάρτητη δοκιμαστική ατζέντα.</p>
+      <div id="qr"></div><label for="shareLink">Σύνδεσμος δοκιμής</label><input id="shareLink" readonly><p id="shareHint" class="fine"></p></details></div>
+</section>
+<section id="dash" class="view" hidden>
+  <div class="section-title"><div class="eyebrow">03 / SESSION INSIGHTS</div><h2>Η κίνηση του studio.</h2><p>Πραγματικά αποτελέσματα της δοκιμής σε αυτή τη σελίδα. Η ανανέωση ξεκινά νέα συνεδρία.</p></div>
+  <div class="features metrics"><article><div class="eyebrow">ΣΥΝΟΛΟ</div><strong id="callsCount">0</strong><p>Δοκιμαστικές κλήσεις</p></article><article><div class="eyebrow">ΑΤΖΕΝΤΑ</div><strong id="bookCount">0</strong><p>Επιβεβαιωμένα ραντεβού</p></article><article><div class="eyebrow">ΔΙΑΘΕΣΙΜΟΤΗΤΑ</div><strong id="freeCount">0</strong><p>Ελεύθερες ώρες τρέχουσας ρύθμισης</p></article></div>
+  <div class="dash-lower lower"><div class="card"><div class="eyebrow">ACTIVITY LOG</div><h3>Τελευταίες κλήσεις</h3><div id="activity"></div></div>
+    <aside class="agenda"><div class="overline">SESSION AGENDA</div><h3>Το ημερολόγιο</h3><p id="agendaDay"></p><ul id="agendaList"></ul></aside></div>
+</section>
+<section id="plans" class="view" hidden>
+  <div class="section-title"><div class="eyebrow">04 / PLANS</div><h2>Σταθερή τιμή. Καθαρή επιλογή.</h2><p>Μακέτα τιμολόγησης για την παρουσίαση. Οι τιμές και οι όροι δεν αποτελούν εμπορική προσφορά.</p></div>
+  <div class="features pricing"><article><span class="badge">MOCK · STARTER</span><h3>Essential</h3><p>Για τον επαγγελματία που δεν θέλει να διακόπτει τη δουλειά του.</p><div class="price">90,90 €<small> / μήνα</small></div><ul><li>2 ταυτόχρονες κλήσεις</li><li>Ραντεβού και βασικές πληροφορίες</li></ul></article>
+    <article class="focus-plan"><span class="badge">MOCK · TEAM</span><h3>Professional</h3><p>Για ομάδες που χρειάζονται περισσότερη κάλυψη τις ώρες αιχμής.</p><div class="price">199,90 €<small> / μήνα</small></div><ul><li>5 ταυτόχρονες κλήσεις</li><li>Στον ίδιο εταιρικό αριθμό</li></ul></article>
+    <article><span class="badge">MOCK · ADD-ONS</span><h3>À la carte</h3><p>Ενδεικτικές επιλογές για πρόσθετη χωρητικότητα ή υποστήριξη.</p><ul><li>Επιπλέον θέση: 44,90 €/μήνα</li><li>Setup4You: 39,90 €/ώρα</li></ul><button class="text-btn" data-go="call">Δοκίμασε την εμπειρία →</button></article></div>
+</section>
+<footer><b>écho studio</b><span>GearUP / Πρωτότυπο παρουσίασης · Χωρίς ηχογράφηση ή πραγματικές κρατήσεις.</span></footer>
+</main><noscript>Η δοκιμή χρειάζεται ενεργοποιημένη JavaScript.</noscript>
 <script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script><script>
+/* QR encoder (qr.js): Copyright (c) 2009 Kazuhiko Arase. MIT License.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. */
+(() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const all = selector => [...document.querySelectorAll(selector)];
+  const services = ["Κούρεμα", "Χτένισμα", "Βαφή"];
+  const article = {"Κούρεμα":"Το","Χτένισμα":"Το","Βαφή":"Η"};
+  const pad = n => String(n).padStart(2, "0");
+  function localDay(offset = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offset);
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  }
+  const norm = s => String(s).toLocaleLowerCase("el").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ς/g,"σ")
+    .replace(/(\d{1,2})[.,](\d{2})/g,"$1:$2").replace(/[^\p{L}\d:/]+/gu," ").replace(/\s+/g," ").trim();
+  const dateName = day => new Date(day+"T12:00").toLocaleDateString("el-GR",{weekday:"long", day:"numeric",month:"long"});
+  function relDay(day) {
+    if (day===localDay()) return "σήμερα";
+    if (day===localDay(1)) return `αύριο, ${dateName(day)},`;
+    return `${["την","τη","την","την","την","την","το"][new Date(day+"T12:00").getDay()]} ${dateName(day)}`;
+  }
+  const mins = t => +t.slice(0,2)*60 + +t.slice(3);
+  const future = (day,t) => new Date(`${day}T${t}`).getTime() > Date.now();
+  const overlap = (t1,d1,t2,d2) => mins(t1)<mins(t2)+d2 && mins(t2)<mins(t1)+d1;
+  const HOURS = ["δώδεκα","μία","δύο","τρεις","τέσσερις","πέντε","έξι","επτά","οκτώ","εννιά","δέκα","έντεκα"];
+  const HALVES = ["δωδεκάμισι","μιάμιση","δυόμισι","τρεισήμισι","τεσσερισήμισι","πεντέμισι","εξίμισι","επτάμισι","οχτώμισι","εννιάμισι","δεκάμισι","εντεκάμισι"];
+  function spokenTime(t) {
+    const [h,m] = t.split(":").map(Number);
+    const base = m===45 ? (h+1)%12 : h%12;
+    const word = m===0 ? HOURS[base] : m===30 ? HALVES[base] : m===15 ? `${HOURS[base]} και τέταρτο` : m===45 ? `${HOURS[base]} παρά τέταρτο` : `${HOURS[base]} και ${m}`;
+    const period = h<12 ? "το πρωί" : h<15 ? "το μεσημέρι" : h<20 ? "το απόγευμα" : "το βράδυ";
+    return `${base===1 ? "στη" : "στις"} ${word} ${period}`;
+  }
+  const listSpoken = slots => { const s = slots.map(spokenTime); return s.length<2 ? s.join("") : `${s.slice(0,-1).join(", ")} και ${s.at(-1)}`; };
+
+  const initial = {biz:"Studio Iris",address:"Αθηνάς 12, Αθήνα",service:"Κούρεμα",duration:30,price:25,day:localDay(1),slots:["11:00","15:00","17:30"],tone:"warm"};
+  const sessions = [], bookings = [];
+  let cfg = initial, step = 0, call = null, convo = null, turn = 0, audio = null, rec = null, utter = null;
+  let timer = 0, watchdog = 0, phaseTimer = 0, status = "idle", shareURL = "", bookingSeq = 0;
   const synth = window.speechSynthesis;
-  const voiceOut = !!(synth && window.SpeechSynthesisUtterance);
-  const micAvailable = !!(Recognition && window.isSecureContext);
-  const idleMic = micAvailable ? "Έτοιμο. Κάθε πάτημα ακούει μία φράση." :
-    (!window.isSecureContext ? "Το μικρόφωνο χρειάζεται HTTPS ή localhost. Μπορείς να γράψεις παρακάτω." :
-      "Αυτός ο browser δεν προσφέρει αναγνώριση φωνής. Δοκίμασε Chrome ή γράψε παρακάτω.");
-  let state = "ready", active = null, lastReply = "", speaking = null;
-  const localISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  const now = new Date(), tomorrow = new Date(now);
-  tomorrow.setDate(now.getDate()+1);
-  $("day").value=localISO(tomorrow);
-  $("day").min=localISO(now);
-  function status(id, text, warn=false) {
-    $(id).textContent=text;
-    $(id).classList.toggle("warn",warn);
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // Chrome does not remember microphone permission for file:// pages, so a local file keeps a single
+  // capture open for the whole call. Over https the permission persists and strict turn-taking avoids echo.
+  const LOCAL_FILE = location.protocol === "file:";
+  const MODE = LOCAL_FILE ? "stream" : "turn";
+  let greekVoice = null;
+  function pickVoice() {
+    if (!synth) return;
+    const rank = v => (/natural|online/i.test(v.name)?4:0) + (/google/i.test(v.name)?2:0) + (v.localService?0:1);
+    greekVoice = synth.getVoices().filter(v=>/^el(\b|-|_)/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a))[0] || null;
+    $("voiceInfo").textContent = greekVoice ? `Φωνή: ${greekVoice.name}` : "Δεν βρέθηκε ελληνική φωνή στον browser· θα χρησιμοποιηθεί η προεπιλεγμένη.";
   }
-  function selected() {
-    const v=new Date(`${$("day").value}T${$("time").value}`);
-    return Number.isNaN(v.getTime()) ? null : v;
+  if (synth) { synth.addEventListener?.("voiceschanged", pickVoice); }
+
+  function check(c) {
+    if (!c || !["biz","address","service","day","tone"].every(k => typeof c[k]==="string")) return "Η ρύθμιση δεν είναι έγκυρη.";
+    if (!c.biz.trim() || c.biz.length>45 || !c.address.trim() || c.address.length>85) return "Συμπλήρωσε επωνυμία και διεύθυνση εντός των ορίων.";
+    if (!services.includes(c.service) || !["warm","formal"].includes(c.tone) || !Number.isInteger(c.duration) || c.duration<5 || c.duration>180 || typeof c.price!=="number" || !Number.isInteger(c.price*2) || c.price<0 || c.price>500) return "Έλεγξε την υπηρεσία, τη διάρκειά της και την τιμή.";
+    const d = new Date(c.day+"T12:00");
+    if (!/^\d{4}-\d\d-\d\d$/.test(c.day) || !Number.isFinite(+d) || d.getDate()!==+c.day.slice(8) || c.day<localDay()) return "Διάλεξε σημερινή ή μελλοντική ημερομηνία.";
+    if (!Array.isArray(c.slots) || !c.slots.length || c.slots.length>4 || new Set(c.slots).size!==c.slots.length || !c.slots.every(t=>typeof t==="string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t) && future(c.day,t))) return "Διάλεξε έως τέσσερις διαφορετικές ώρες που δεν έχουν περάσει.";
+    for (let i=0;i<c.slots.length;i++) for (let j=i+1;j<c.slots.length;j++) if (overlap(c.slots[i],c.duration,c.slots[j],c.duration)) return "Κάποιες ώρες επικαλύπτονται. Άφησε χρόνο για ολόκληρη την υπηρεσία.";
+    return "";
   }
-  function label(d) {
-    const day = new Intl.DateTimeFormat("el-GR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d);
-    return `${day}, στις ${$("time").value}`;
+  function free() {
+    return cfg.slots.filter(t=>future(cfg.day,t) && !bookings.some(b=>norm(b.biz)===norm(cfg.biz) && b.day===cfg.day && overlap(t,cfg.duration,b.time,b.duration))).sort();
   }
-  function render() {
-    const d=selected();
-    $("slot").textContent=d ? label(d) : "Όρισε ημερομηνία και ώρα.";
-    $("stage").textContent={ready:"Διαθέσιμο ραντεβού",offered:"Περιμένει επιβεβαίωση",booked:"✓ Επιβεβαιωμένο ραντεβού"}[state];
-    $("booking").classList.toggle("done",state==="booked");
-    $("day").disabled=$("time").disabled=state!=="ready" || !!active;
-    $("replay").disabled=!lastReply || !voiceOut || !!active;
-    $("mic").disabled=!micAvailable;
-    $("mic").textContent=active ? "Ακύρωση ακρόασης" : "🎙 Μίλησε";
-    $("send").disabled=$("words").disabled=!!active;
+  const svc = () => cfg.service.toLocaleLowerCase("el");
+  const describe = c => `${c.service} · ${c.duration}′ · ${c.price.toLocaleString("el-GR")} € · ${dateName(c.day)} · ${c.slots.join(" / ")}`;
+  function greeting(c) {
+    const h = new Date().getHours(), hello = h>=5 && h<13 ? "Καλημέρα" : "Καλησπέρα";
+    return c.tone==="formal"
+      ? `${hello}, ${c.biz}. Σας εξυπηρετεί η Écho, η ψηφιακή βοηθός τεχνητής νοημοσύνης του κομμωτηρίου. Πώς μπορώ να σας βοηθήσω;`
+      : `${hello}, καλέσατε το ${c.biz}! Είμαι η Écho, η ψηφιακή βοηθός του κομμωτηρίου, με τεχνητή νοημοσύνη. Πώς μπορώ να σας βοηθήσω;`;
   }
-  function readySlot() {
-    const d=selected();
-    if(d && d>new Date()) return d;
-    state="ready";render();
-    status("micStatus","Όρισε μια μελλοντική ημερομηνία και ώρα πριν συνεχίσεις.",true);
+
+  const excerpts=[
+    ["01 / ΒΟΗΘΟΣ","«Καλησπέρα, καλέσατε το Studio Iris! Είμαι η Écho. Πώς μπορώ να σας βοηθήσω;»"],
+    ["02 / ΒΟΗΘΟΣ","«Για αύριο έχω ελεύθερα στις έντεκα, στις τρεις και στις πεντέμισι. Ποια σας βολεύει;»"],
+    ["03 / ΠΕΛΑΤΗΣ","«Στις πεντέμισι. Στο όνομα Μαρία.»"]
+  ];
+  all("[data-cue]").forEach(b=>b.onclick=()=>{
+    all("[data-cue]").forEach(k=>k.setAttribute("aria-pressed",String(k===b)));
+    const [label,text]=excerpts[Number(b.dataset.cue)];$("cueText").textContent=text;$("cueLabel").textContent=label;
+  });
+  const slotInputs = ["first","second","third","fourth"];
+  function previewDraft(){
+    $("passName").textContent=$("biz").value.trim()||"Η επιχείρησή σου";
+    $("passService").textContent=$("service").value;
+    $("passSlots").textContent=slotInputs.map(id=>$(id).value).filter(Boolean).sort().join(" / ")||"Δεν έχουν οριστεί";
+  }
+  $("wizard").addEventListener("input",previewDraft);
+  function draft() {
+    return {biz:$("biz").value.trim(),address:$("address").value.trim(),service:$("service").value,duration:$("duration").valueAsNumber,price:$("price").valueAsNumber,day:$("day").value,slots:slotInputs.map(id=>$(id).value).filter(Boolean).sort(),tone:$("tone").value};
+  }
+  function loadDraft() {
+    for (const id of ["biz","address","service","duration","price","day","tone"]) $(id).value=cfg[id];
+    slotInputs.forEach((id,i)=>$(id).value=cfg.slots[i]||""); $("day").min=localDay();
+    step=0; wizard(); previewDraft();
+  }
+  function wizard() {
+    const titles=["Επιχείρηση","Υπηρεσία","Ατζέντα","Υποδοχή"];
+    $("steps").replaceChildren(...titles.map((_,i)=>{const s=document.createElement("span");if(i<=step)s.className="filled";return s;}));
+    const label=document.createElement("b");label.className="step-label";label.textContent=`${step+1}/4 · ${titles[step]}`;$("steps").prepend(label);
+    all("#wizard fieldset").forEach((f,i)=>{f.hidden=i!==step;f.disabled=i!==step;});
+    $("back").hidden=step===0;$("next").textContent=step===3?"Αποθήκευση και δοκιμή ↗":"Συνέχεια →";$("setupError").textContent="";
+    if(step===3){const c=draft();$("welcomePreview").textContent=greeting(c);$("review").textContent=describe(c);}
+  }
+  $("back").onclick=()=>{step--;wizard();};$("tone").onchange=wizard;
+  $("wizard").onsubmit=e=>{
+    e.preventDefault();const c=draft();
+    if(step===0 && (!c.biz || !c.address)){$("setupError").textContent="Συμπλήρωσε επωνυμία και διεύθυνση.";return;}
+    if(step>=2){const error=check(c);if(error){$("setupError").textContent=error;return;}}
+    if(step<3){step++;wizard();return;}
+    cfg=c;shareURL="";$("log").replaceChildren();$("emptyTalk").hidden=false;$("sms").hidden=true;
+    warn("");phase("idle");$("timer").textContent="00:00";go("call");
+  };
+  function sync() {
+    $("callBiz").textContent=cfg.biz;$("slotSummary").textContent=describe(cfg);
+    const available=free();
+    $("callsCount").textContent=sessions.length;$("bookCount").textContent=bookings.length;$("freeCount").textContent=available.length;
+    $("agendaDay").textContent=`${cfg.biz} · ${dateName(cfg.day)}`;
+    $("agendaList").replaceChildren(...cfg.slots.map(t=>{
+      const li=document.createElement("li"),time=document.createElement("b"),b=bookings.find(x=>norm(x.biz)===norm(cfg.biz) && x.day===cfg.day && x.time===t);
+      time.textContent=t;li.append(time,b?`Κρατημένο${b.name?" · "+b.name:""}`:available.includes(t)?"Διαθέσιμο":future(cfg.day,t)?"Μη διαθέσιμο":"Έχει περάσει");return li;
+    }));
+    $("activity").replaceChildren();
+    if(!sessions.length)$("activity").textContent="Δεν έχει γίνει ακόμη κλήση. Δοκίμασε το Live demo για να δεις το πρώτο αποτέλεσμα.";
+    for(const s of [...sessions].reverse()){
+      const row=document.createElement("div"),name=document.createElement("b"),details=document.createElement("span");
+      const topics=s.topics.size?` · Ρώτησε: ${[...s.topics].join(", ")}`:"";
+      row.className="activity-row";name.textContent=s.biz;details.textContent=`${new Date(s.start).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit"})} · ${s.result}${topics}`;row.append(name,details);$("activity").append(row);
+    }
+    if($("share").open)sharing();
+  }
+  function go(id) {
+    if(call && id!=="call")end();
+    all(".view").forEach(v=>v.hidden=v.id!==id);
+    all("nav button").forEach(b=>{if(b.dataset.go===id)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+    if(id==="setup")loadDraft();sync();window.scrollTo(0,0);
+  }
+  all("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  function sharing(){
+    const u=new URL(location.href);
+    const bytes=new TextEncoder().encode(JSON.stringify(cfg));
+    u.hash="demo="+btoa(String.fromCharCode(...bytes)).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");
+    if(u.href===shareURL)return;
+    $("qr").replaceChildren();$("shareLink").value=u.href;
+    const accessible=u.protocol==="https:" && !["localhost","127.0.0.1","[::1]"].includes(u.hostname);
+    $("shareHint").textContent=accessible?"Κοινή χρήση ρυθμίσεων μόνο — όχι συνομιλιών ή κρατήσεων.":"Για κινητό εκτός δικτύου, άνοιξε πρώτα την έκδοση σε δημόσιο HTTPS (π.χ. GitHub Pages).";
+    try {
+      const qr=qrcode(0,"M");qr.addData(u.href,"Byte");qr.make();
+      const xml=new DOMParser().parseFromString(qr.createSvgTag({cellSize:4,margin:16,scalable:true}),"image/svg+xml");
+      $("qr").append(document.importNode(xml.documentElement,true));shareURL=u.href;
+    } catch { $("shareHint").textContent+=" Το QR δεν δημιουργήθηκε· χρησιμοποίησε τον σύνδεσμο."; }
+  }
+  $("share").ontoggle=()=>{if($("share").open)sharing();};
+
+  /* ---------- Understanding Greek ---------- */
+  const HOUR_WORDS={μια:1,μιαν:1,ενα:1,εναν:1,δυο:2,τρεισ:3,τρια:3,τεσσερισ:4,τεσσερα:4,τεσσερεσ:4,πεντε:5,εξι:6,επτα:7,εφτα:7,οκτω:8,οχτω:8,εννια:9,εννεα:9,δεκα:10,εντεκα:11,δωδεκα:12};
+  const HALF_WORDS=[["μιαμισ",1],["δυομισ",2],["τρεισημισ",3],["τρισημισ",3],["τριμισ",3],["τεσσερισημισ",4],["τεσσερεσημισ",4],["τεσσεραμισ",4],["πεντεμισ",5],["πενταμισ",5],["εξιμισ",6],["εξημισ",6],["επταμισ",7],["εφταμισ",7],["οχταμισ",8],["οχτωμισ",8],["οκτωμισ",8],["εννιαμισ",9],["εννεαμισ",9],["δεκαμισ",10],["εντεκαμισ",11],["δωδεκαμισ",12]];
+  const TIME_LEAD=/^(στισ|στη|στην|τισ|τη|την|κατα|γυρω|μετα|πριν|απο|για)$/;
+  const TIME_TAIL=/^(και μιση|και τεταρτο|παρα τεταρτο|το πρωι|το μεσημερι|το απογευμα|το βραδυ|η ωρα|ακριβωσ|μ μ|π μ|μμ|πμ)/;
+  function parseTime(s) {
+    const w=s.split(" ");let h=null,m=0;
+    for(let i=0;i<w.length && h===null;i++){
+      const d=w[i].match(/^(\d{1,2})(?::(\d{2}))?$/);
+      const lead=TIME_LEAD.test(w[i-1]||""),tail=TIME_TAIL.test(w.slice(i+1,i+3).join(" "));
+      if(d && (d[2]||lead||tail||w.length<=2)){h=+d[1];m=d[2]?+d[2]:0;continue;}
+      const half=HALF_WORDS.find(([k])=>w[i].startsWith(k));
+      if(half){h=half[1];m=30;continue;}
+      if(w[i] in HOUR_WORDS && (lead||tail||(w.length<=2 && !["μια","μιαν","ενα","εναν"].includes(w[i]))))h=HOUR_WORDS[w[i]];
+    }
+    if(h===null||h>23||m>59)return null;
+    if(/και μιση/.test(s))m=30;else if(/και τεταρτο/.test(s))m=15;else if(/παρα τεταρτο/.test(s)){h=(h+23)%24;m=45;}
+    const am=/πρωι|(^| )π ?μ( |$)/.test(s),pm=/απογευμα|βραδυ|μεσημερι|(^| )μ ?μ( |$)/.test(s);
+    const options=[];
+    if(h>=12||am)options.push(h*60+m);
+    else if(pm)options.push((h+12)*60+m);
+    else if(h<8)options.push((h+12)*60+m);
+    else options.push(h*60+m,(h+12)*60+m);
+    return {options,label:`${pad(Math.floor(options[0]/60))}:${pad(options[0]%60)}`};
+  }
+  const AFFIRM=new Set(["ναι","νε","ne","nai","yes","yeah","ok","okay","οκ","οκει","οκευ","ενταξει","βεβαιωσ","βεβαια","φυσικα","σιγουρα","τελεια","τελειο","ωραια","υπεροχα","σωστα","ακριβωσ","συμφωνω","συμφωνοι","κανονιστε","κανονισε","κλειστε","κλεισε","κλειστο","κλεισ","κρατηστε","κρατα","κρατησε","κρατηστε","επιβεβαιωνω","επιβεβαιωστε","επιβεβαιωσε","οπωσδηποτε","αμε","αμη","παμε","εγινε","μαλιστα","γινεται","βολευει"]);
+  const AFFIRM_PHRASE=/μια χαρα|με βολευει|μασ βολευει|μου κανει|μου ταιριαζει|ασ ειναι|το θελω|τη θελω|την θελω|θα ερθω|θα ειμαι εκει|ειναι καλη|ειναι καλα|πολυ καλα|κανενα προβλημα|δεν υπαρχει προβλημα|δεν πειραζει|πωσ οχι|γιατι οχι|ναι ναι/;
+  const NEG=new Set(["οχι","οχ","μη","μην","δεν","δε","ουτε","καθολου","no","nope","ακυρο","αστο","αστο","λαθοσ"]);
+  function classify(raw) {
+    const s=norm(raw),w=s?s.split(" "):[];
+    const has=re=>re.test(s);
+    const f={s,raw};
+    f.affirm=w.some(t=>AFFIRM.has(t))||has(AFFIRM_PHRASE)||(w.length>0&&w.length<=3&&w.every(t=>["να","ναι","νε","καλα"].includes(t)));
+    f.neg=w.some(t=>NEG.has(t))&&!has(/κανενα προβλημα|δεν υπαρχει προβλημα|δεν πειραζει|πωσ οχι|γιατι οχι/);
+    f.but=has(/(^| )(αλλα|ομωσ|μονο που|εκτοσ αν)( |$)/);
+    f.later=has(/αργοτερα|πιο αργα|πιο μετα|αργοτερη/);
+    f.earlier=has(/νωριτερα|πιο νωρισ|πιο πριν|νωριτερη|πιο νωρι/);
+    f.alt=f.later||f.earlier||has(/(^| )(αλλη|αλλεσ|αλλο|αλλη ωρα|επομενη|επομενο|προηγουμενη)( |$)|δεν (μου |με |μασ )?(βολευει|κανει|ταιριαζει)|δεν (μπορω|προλαβαινω)|δυσκολευομαι|τιποτα αλλο|κατι αλλο/);
+    f.list=has(/τι ωρεσ|ποιεσ ωρεσ|ποια ωρα|τι (ωρα|ωρεσ) (εχετε|υπαρχ|εχεισ)|τι διαθεσιμ|ποτε (εχετε|υπαρχει|μπορω|ειστε ελευθερ)|ελευθερεσ ωρεσ|ολεσ τισ ωρεσ|τι κενα|τι ελευθερο|διαθεσιμοτητα|τι (μου )?προτεινετε/);
+    f.book=has(/ραντεβου|κλεισ(ω|ουμε|ετε|τε|ει)|κρατηση|κρατησω|διαθεσιμ|ελευθερ|κενο|να (ερθω|περασω|κουρευτω|βαψω|χτενιστω)|μπορω να ερθω|κουρε|κουρευ|χτενισ|βαφη|βαψιμο|βαψω|θα ηθελα|θελω (μια|ενα)|μια ωρα/);
+    f.price=has(/ποσο (κοστιζ|κανει|παει|ειναι|χρεων|θα μου)|κοστοσ|κοστιζ|τιμη|τιμεσ|χρεω|ποσα (χρηματα|λεφτα|ευρω)|λεφτα/);
+    f.duration=has(/ποσο (διαρκει|κραταει|κρατα|χρονο|θα κρατησει|παιρνει|θα παρει)|διαρκεια|ποση ωρα|ποσα λεπτα|ποση διαρκεια/);
+    f.address=has(/διευθυνση|που (βρισκ|ειστε|ειναι το|ακριβωσ|ερχομαι|θα ερθω)|τοποθεσια|πωσ (θα )?(ερθω|ερχομαι|σασ βρω|φτανω)|σε ποια (οδο|περιοχη)|(^| )οδοσ/);
+    f.hours=has(/ωραριο|ποτε (ανοιγ|κλειν)|τι ωρα (ανοιγ|κλειν)|ειστε ανοιχτ|μεχρι τι ωρα|ποιεσ μερεσ/);
+    f.other=has(/καρτα|μετρητα|πληρωμ|πληρωσ|(^| )pos|παρκ|προϊον|προιον|δωρο|κουπονι|προσφορ|εκπτωσ/);
+    f.services=has(/τι (αλλο )?(κανετε|υπηρεσιεσ|προσφερετε)|τι υπηρεσιεσ|ποιεσ υπηρεσιεσ/);
+    f.who=has(/ρομποτ|μηχανη|ανθρωποσ ειστε|εισαι ανθρωποσ|ειστε ανθρωποσ|ειστε αληθιν|τεχνητη|(^| )ai( |$)|(^| )bot( |$)|ποιοσ ειστε|ποια ειστε|με ποιον μιλαω|ποια εισαι|ποιοσ εισαι/);
+    f.human=!f.who&&has(/μιλησω με|συνδεστε με|συνδεσε με|δωστε μου|περαστε μου|ανθρωπο|υπαλληλο|υπευθυνο|ιδιοκτητ|κομμωτρια|κομμωτη/);
+    f.cancel=has(/ακυρω(σ|σω|στε|σε|ση|νω)|να μην ερθω|δεν θα (ερθω|μπορεσω)/);
+    f.reschedule=has(/(αλλαξ|αλλαζ|μεταφερ|μετακιν)\S* (το |την |τη )?(ραντεβου|κρατηση)|(ραντεβου|κρατηση) μου/)&&!f.cancel;
+    f.bye=has(/(^| )(αντιο|τα λεμε|καληνυχτα|καλη συνεχεια|καλο απογευμα|καλο βραδυ|bye)( |$)/)||(w.length>2&&has(/(^| )γεια σασ$/)&&has(/ευχαριστ|αυτα|τιποτα/));
+    f.nothing=has(/τιποτα αλλο|^τιποτα$|αυτα (ηταν|μονο)|μονο αυτο|ολα καλα|αυτο ηταν|δεν (χρειαζομαι|θελω) (τιποτα|κατι) αλλο|ειμαστε ενταξει|ειμαι ενταξει/);
+    f.thanks=has(/ευχαριστ|thanks|thank you|να (στε|σαι) καλα/);
+    f.greet=has(/^(γεια|γεια σασ|γεια σου|καλημερα|καλησπερα|χαιρετε|ελα|εμπροσ|οριστε)( σασ)?$/);
+    f.repeat=has(/επαναλα|ξαναπε|ξαναπειτε|δεν (σασ )?(ακουσα|καταλαβα)|πωσ ειπατε|τι ειπατε|ξανα$/);
+    f.wait=has(/ενα λεπτο|μισο λεπτο|περιμεν|μια στιγμη|^μισο$|μισο να/);
+    f.skipName=has(/δεν χρειαζεται|δεν θελω να πω|χωρισ ονομα|δεν εχει σημασια|ασ μην/);
+    f.anyTime=has(/οποια|οποιαδηποτε|δεν με νοιαζει|οτι (να ναι|θελετε)|την πιο νωρισ|τη νωριτερη|το συντομοτερο|οσο πιο νωρισ|την πρωτη( |$)|^πρωτη/);
+    f.lastTime=has(/την τελευταια|^τελευταια|την πιο αργα|την αργοτερη/);
+    f.second=has(/(^| )(τη |την )?δευτερη( |$)/);f.third=has(/(^| )(τη |την )τριτη( |$)/);
+    f.time=parseTime(s);
+    const week=["κυριακη","δευτερα","τριτη","τεταρτη","πεμπτη","παρασκευη","σαββατο"];
+    const dayIdx=w.findIndex((t,i)=>week.includes(t)&&!(t==="τριτη"&&f.third)&&!(t==="δευτερα"&&f.second));
+    f.otherDay=(has(/μεθαυριο/)&&cfg.day!==localDay(2))||(has(/(^| )αυριο/)&&!has(/μεθαυριο/)&&cfg.day!==localDay(1))||(has(/σημερα/)&&cfg.day!==localDay())||
+      (dayIdx>-1&&week.indexOf(w[dayIdx])!==new Date(cfg.day+"T12:00").getDay())||has(/αλλη (μερα|ημερα|εβδομαδα)|επομενη εβδομαδα|\d\/\d/);
+    f.otherService=services.some(x=>x!==cfg.service&&s.includes(norm(x).slice(0,5)))&&!s.includes(norm(cfg.service).slice(0,5));
+    f.faq=f.price||f.duration||f.address||f.hours||f.other||f.services||f.who||f.human;
+    f.score=["affirm","neg","alt","list","book","faq","cancel","reschedule","bye","nothing","thanks","greet","repeat","wait","anyTime","otherDay"].filter(k=>f[k]).length+(f.time?2:0);
+    return f;
+  }
+  function slotFor(time,slots){
+    const exact=slots.find(t=>time.options.includes(mins(t)));
+    const near=[...slots].sort((a,b)=>Math.abs(mins(a)-time.options[0])-Math.abs(mins(b)-time.options[0]))[0];
+    return {exact,near};
+  }
+  function extractName(raw){
+    let t=String(raw).trim().replace(/^(ναι|ναί|ok|οκ|εντάξει|βεβαίως)[,.!\s]+/i,"");
+    t=t.replace(/^(στο όνομα|στ'? όνομα|το όνομά μου είναι|το όνομα μου είναι|το όνομά μου|με λένε|λέγομαι|ονομάζομαι|είμαι ο|είμαι η|είμαι|γράψτε|γράψ'? το|γράψε)\s*/i,"").replace(/[.,!;?·]+$/g,"").trim();
+    const words=t.split(/\s+/).filter(Boolean).slice(0,4);
+    if(!words.length || words.join("").length<2)return "";
+    const f=classify(words.join(" "));
+    if(words.length<=2&&(f.affirm||f.neg))return "";
+    return words.map(x=>x.charAt(0).toLocaleUpperCase("el")+x.slice(1)).join(" ");
+  }
+
+  /* ---------- Dialogue ---------- */
+  function offer(t,lead=""){convo.q="confirm-slot";convo.pending=t;return `${lead}Έχω ελεύθερο ${relDay(cfg.day)} ${spokenTime(t)}. Σας βολεύει;`;}
+  function choose(slots,lead=""){
+    if(!slots.length)return noneLeft(lead);
+    if(slots.length===1)return offer(slots[0],lead);
+    convo.q="choose-slot";convo.pending=null;convo.choices=slots;
+    return `${lead}Για ${svc()} ${relDay(cfg.day)} έχω ελεύθερα ${listSpoken(slots)}. Ποια ώρα σας βολεύει;`;
+  }
+  function noneLeft(lead=""){convo.q="anything-else";convo.pending=null;return `${lead}Δυστυχώς ${relDay(cfg.day)} δεν έχει μείνει ελεύθερη ώρα για ${svc()}. Μπορώ να σας βοηθήσω με κάτι άλλο;`;}
+  function resumeQ(){
+    switch(convo.q){
+      case "confirm-slot": return `Να σας κρατήσω ${spokenTime(convo.pending)};`;
+      case "choose-slot": return `Ποια ώρα σας βολεύει; Έχω ${listSpoken(convo.choices)}.`;
+      case "name": return "Σε ποιο όνομα να γράψω το ραντεβού;";
+      case "confirm-cancel": return "Να το ακυρώσω;";
+      case "anything-else": return "Μπορώ να σας βοηθήσω σε κάτι άλλο;";
+      default: convo.q="want-booking"; return "Θέλετε να σας κλείσω ένα ραντεβού;";
+    }
+  }
+  function hold(t,lead="Τέλεια! "){
+    if(convo.moving){const i=bookings.indexOf(convo.moving);if(i>-1)bookings.splice(i,1);convo.moving=null;}
+    const b={id:++bookingSeq,biz:cfg.biz,day:cfg.day,time:t,duration:cfg.duration,name:""};
+    bookings.push(b);convo.held=b;convo.q="name";convo.pending=null;convo.nameTries=0;
+    call.result=`Κράτηση · ${dateName(cfg.day)}, ${t}`;sync();
+    return `${lead}Κράτησα ${spokenTime(t)}. Σε ποιο όνομα να γράψω το ραντεβού;`;
+  }
+  function finishName(name){
+    const b=convo.held;b.name=name;convo.q="anything-else";
+    call.result=`Κράτηση · ${dateName(b.day)}, ${b.time}${name?" · "+name:""}`;sync();
+    $("smsText").textContent=`${cfg.biz}: Το ραντεβού σας για ${svc()} επιβεβαιώθηκε για ${dateName(b.day)} στις ${b.time}. ${cfg.address}. Για αλλαγή ή ακύρωση, καλέστε μας.`;
+    $("sms").hidden=false;
+    return `Ευχαριστώ${name?", "+name:""}! Το ραντεβού σας για ${svc()} κλείστηκε ${relDay(b.day)} ${spokenTime(b.time)}, στο ${cfg.biz}. Θα λάβετε και SMS με την επιβεβαίωση. Μπορώ να σας βοηθήσω σε κάτι άλλο;`;
+  }
+  function goodbye(){
+    const lead=convo.held?"Σας περιμένουμε! ":convo.pending?"Δεν έκλεισα ραντεβού. ":"";
+    return {text:`${lead}Ευχαριστούμε που καλέσατε το ${cfg.biz}. Καλή συνέχεια!`,close:true};
+  }
+  function faqText(f){
+    const out=[],slots=free();
+    if(f.who){out.push(`Είμαι η Écho, η ψηφιακή βοηθός τεχνητής νοημοσύνης του ${cfg.biz}. Απαντώ όταν το προσωπικό είναι απασχολημένο.`);call.topics.add("ποιος απαντά");}
+    if(f.human){out.push("Στην πραγματική υπηρεσία θα σας μετέφερα τώρα στο κομμωτήριο. Σε αυτή την επίδειξη η μεταφορά δεν είναι ενεργή, αλλά μπορώ να σας εξυπηρετήσω εγώ.");call.topics.add("μεταφορά σε άνθρωπο");}
+    if(f.price){out.push(`${article[cfg.service]} ${svc()} κοστίζει ${cfg.price.toLocaleString("el-GR")} ευρώ.`);call.topics.add("τιμή");}
+    if(f.duration){out.push(`${article[cfg.service]} ${svc()} διαρκεί περίπου ${cfg.duration} λεπτά.`);call.topics.add("διάρκεια");}
+    if(f.address){out.push(`Θα μας βρείτε στη διεύθυνση ${cfg.address}.`);call.topics.add("διεύθυνση");}
+    if(f.services){out.push(`Μέσα από αυτή τη γραμμή κλείνω ραντεβού για ${svc()}.`);call.topics.add("υπηρεσίες");}
+    if(f.hours){out.push(slots.length?`Το πλήρες ωράριο δεν το έχω, αλλά ${relDay(cfg.day)} υπάρχουν ελεύθερα ραντεβού ${listSpoken(slots)}.`:"Το πλήρες ωράριο δεν το έχω καταχωρισμένο.");call.topics.add("ωράριο");}
+    if(f.other){out.push("Αυτή την πληροφορία δεν την έχω. Θα αφήσω σημείωμα στο κομμωτήριο για να σας ενημερώσουν.");call.topics.add("μήνυμα");}
+    return out.join(" ");
+  }
+  function booking(f){
+    const slots=free(),q=convo.q;
+    if(f.otherService){convo.q=null;return `Μέσα από αυτή τη γραμμή κλείνω μόνο ραντεβού για ${svc()}. `+(slots.length?choose(slots,""):noneLeft());}
+    if(f.otherDay)return `Αυτή τη στιγμή μπορώ να κλείσω ραντεβού μόνο ${relDay(cfg.day).replace(/,$/,"")}. `+choose(slots);
+    if(!slots.length&&(f.book||f.list||f.time||f.alt||q==="confirm-slot"||q==="choose-slot"||(q==="want-booking"&&f.affirm)))return noneLeft();
+    if(f.time){
+      const {exact,near}=slotFor(f.time,slots);
+      if(exact&&f.neg&&!f.affirm)return choose(slots.filter(t=>t!==exact),"Εντάξει. ");
+      if(exact)return hold(exact);
+      const asked=spokenTime(f.time.label);
+      const taken=bookings.some(b=>b.day===cfg.day&&norm(b.biz)===norm(cfg.biz)&&f.time.options.includes(mins(b.time)));
+      convo.q="confirm-slot";convo.pending=near;
+      const said=asked.charAt(0).toLocaleUpperCase("el")+asked.slice(1);
+      return `${said} ${taken?"η ώρα μόλις κλείστηκε":"δεν έχω ελεύθερο"}. Η πιο κοντινή ελεύθερη ώρα είναι ${spokenTime(near)}. Σας βολεύει;`;
+    }
+    if(q==="choose-slot"){
+      const c=convo.choices.filter(t=>slots.includes(t));
+      if(f.anyTime&&c.length)return hold(c[0]);
+      if(f.lastTime&&c.length)return hold(c.at(-1));
+      if(f.second&&c[1])return hold(c[1]);
+      if(f.third&&c[2])return hold(c[2]);
+      if(f.later&&c.length)return hold(c.at(-1));
+      if(f.earlier&&c.length)return hold(c[0]);
+      if(f.affirm&&!f.neg&&c.length===1)return hold(c[0]);
+      if((f.alt||f.neg)&&!f.book)return `Δυστυχώς αυτές είναι οι μόνες ελεύθερες ώρες ${relDay(cfg.day).replace(/,$/,"")}: ${listSpoken(c)}. Σας βολεύει κάποια;`;
+      if(f.affirm)return `Ποια από τις ώρες προτιμάτε; ${listSpoken(c)};`;
+    }
+    if(q==="confirm-slot"){
+      const p=convo.pending;
+      if(!slots.includes(p))return choose(slots,"Η ώρα αυτή δεν είναι πια διαθέσιμη. ");
+      if(f.affirm&&!f.neg&&!f.but&&!f.alt)return hold(p);
+      if(f.alt||(f.neg&&!f.affirm)){
+        const rest=slots.filter(t=>t!==p);
+        const later=rest.filter(t=>t>p),earlier=rest.filter(t=>t<p);
+        if(f.later)return later.length?offer(later[0],"Κανένα πρόβλημα. "):`Δεν έχω κάτι αργότερα ${relDay(cfg.day).replace(/,$/,"")}. `+(earlier.length?choose(earlier,"Έχω όμως νωρίτερα. "):`Θέλετε να κρατήσω ${spokenTime(p)};`);
+        if(f.earlier)return earlier.length?offer(earlier.at(-1),"Κανένα πρόβλημα. "):`Δεν έχω κάτι νωρίτερα. `+(later.length?choose(later,"Έχω όμως αργότερα. "):`Θέλετε να κρατήσω ${spokenTime(p)};`);
+        return rest.length?choose(rest,"Κανένα πρόβλημα. "):`Δυστυχώς δεν έχω άλλη ελεύθερη ώρα. Θέλετε να κρατήσω ${spokenTime(p)};`;
+      }
+      if(f.affirm)return `Να κρατήσω ${spokenTime(p)} ή προτιμάτε άλλη ώρα;`;
+    }
+    if(q==="want-booking"){
+      if(f.affirm&&!f.neg)return choose(slots,"Βεβαίως. ");
+      if(f.neg){convo.q="anything-else";return "Εντάξει. Μπορώ να σας βοηθήσω με κάτι άλλο;";}
+    }
+    if(f.list)return choose(slots);
+    if(f.book||(f.alt&&!q))return convo.pending?offer(convo.pending):choose(slots,"Βεβαίως. ");
     return null;
   }
-  function line(who, text) {
-    const item=document.createElement("li"), tag=document.createElement("strong");
-    tag.textContent=who;item.append(tag,document.createTextNode(text));
-    $("dialog").append(item);$("dialog").scrollTop=$("dialog").scrollHeight;
-  }
-  function greekVoice() {
-    return voiceOut && synth.getVoices().find(v=>/^el(?:[-_]|$)/i.test(v.lang));
-  }
-  function voiceInfo() {
-    const v=greekVoice();
-    status("audioStatus",!voiceOut ? "Δεν υπάρχει εκφώνηση σε αυτόν τον browser. Οι απαντήσεις εμφανίζονται γραπτά." :
-      v ? `Ελληνική φωνή: ${v.name}.` : "Δεν εντοπίστηκε ακόμη ελληνική φωνή. Θα ζητηθεί εκφώνηση el-GR από το σύστημα· η απάντηση φαίνεται και γραπτά.",!v);
-  }
-  function silence() {
-    speaking=null;
-    if(voiceOut) synth.cancel();
-  }
-  function speak(text) {
-    if(!voiceOut) return;
-    silence();
-    const u=new SpeechSynthesisUtterance(text), v=greekVoice();
-    u.lang="el-GR";if(v) u.voice=v;
-    speaking=u;
-    u.onend=()=>{if(speaking===u) speaking=null;};
-    u.onerror=e=>{
-      if(speaking!==u) return;
-      speaking=null;
-      status("audioStatus",`Δεν ολοκληρώθηκε η εκφώνηση (${e.error}). Πάτησε «Άκου ξανά» ή διάβασε την απάντηση.`,true);
-    };
-    synth.speak(u);
-  }
-  function reply(text) {
-    lastReply=text;line("Βοηθός",text);render();speak(text);
-  }
-  const normalize = s => s.toLocaleLowerCase("el").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/ς/g,"σ").replace(/[^\p{L}\d]+/gu," ").trim().replace(/\s+/g," ");
-  const yes=new Set(["ναι","ναι κλεισ το","κλεισ το","να κλειστει","ναι επιβεβαιωνω","επιβεβαιωνω","ναι παρακαλω","ναι με εξυπηρετει","με εξυπηρετει","ναι ενταξει","ναι κλειστο","κλειστο"]);
-  const no=new Set(["οχι","οχι ευχαριστω","δεν θελω","ακυρο","αστο","μην το κλεισεισ"]);
-  function handle(text,who) {
-    line(who,text);
-    const t=normalize(text);
-    if(state==="booked") {reply("Το δοκιμαστικό ραντεβού έχει ήδη κλειστεί. Για να ξεκινήσεις από την αρχή πάτησε «Νέα δοκιμή».");return;}
-    const d=readySlot();if(!d) return;
-    const when=label(d);
-    if(state==="offered" && yes.has(t)) {
-      state="booked";reply(`Έκλεισα το δοκιμαστικό σου ραντεβού για κούρεμα: ${when}.`);return;
+  function respond(alts){
+    const cands=alts.map(a=>classify(a));
+    const f=cands.reduce((best,c)=>c.score>best.score?c:best,cands[0]);
+    const q=convo.q;
+    const reply=text=>{convo.unknown=0;convo.last=text;return {text};};
+    if(q==="name"){
+      if((f.neg&&!f.skipName&&(f.alt||f.cancel||f.s.includes("λαθοσ")||f.s.split(" ").length<=2))||f.cancel){
+        const i=bookings.indexOf(convo.held);if(i>-1)bookings.splice(i,1);convo.held=null;call.result="Χωρίς κράτηση";sync();
+        return reply(choose(free(),"Εντάξει, δεν κράτησα την ώρα. "));
+      }
+      if(f.skipName)return reply(finishName(""));
+      if(f.faq)return reply(`${faqText(f)} ${resumeQ()}`);
+      const name=extractName(f.raw);
+      if(name)return reply(finishName(name));
+      if(++convo.nameTries>=2)return reply(finishName(""));
+      return reply("Πείτε μου, παρακαλώ, το όνομά σας για το ραντεβού.");
     }
-    if(no.has(t)) {
-      state="ready";reply("Δεν έγινε κράτηση. Το ραντεβού παραμένει ελεύθερο.");return;
+    if(q==="confirm-cancel"){
+      if(f.affirm&&!f.neg){
+        const b=convo.target,i=bookings.indexOf(b);if(i>-1)bookings.splice(i,1);
+        if(convo.held===b)convo.held=null;
+        call.result=`Ακύρωση · ${b.time}`;call.topics.add("ακύρωση");sync();
+        if(convo.rebook){convo.rebook=false;return reply(choose(free(),`Ακύρωσα το ραντεβού ${spokenTime(b.time)}. `));}
+        convo.q="anything-else";return reply(`Ακύρωσα το ραντεβού ${spokenTime(b.time)}. Μπορώ να σας βοηθήσω με κάτι άλλο;`);
+      }
+      if(f.neg){convo.q="anything-else";return reply("Εντάξει, το ραντεβού σας παραμένει. Μπορώ να σας βοηθήσω με κάτι άλλο;");}
     }
-    if(/αργοτερα|νωριτερα|αλλη ωρα|αλλη μερα|οχι |ομωσ|αλλα /.test(t)) {
-      reply(`Στη δοκιμή υπάρχει μόνο αυτό το κενό: ${when}. Δεν έκλεισα ραντεβού. Αν το θέλεις, ${state==="offered" ? "πες «ναι»" : "ζήτησέ μου ραντεβού"}.`);return;
+    if(f.bye||((q==="anything-else")&&(f.nothing||f.greet||(f.neg&&!f.faq&&!f.book&&!f.list))))return goodbye();
+    if((f.cancel||f.reschedule)&&!f.time){
+      const mine=bookings.filter(b=>norm(b.biz)===norm(cfg.biz)).at(-1);
+      if(!mine){convo.q="want-booking";return reply("Δεν βρίσκω ενεργό ραντεβού στο σύστημα. Θέλετε να κλείσουμε ένα καινούργιο;");}
+      if(f.reschedule){convo.moving=mine;call.topics.add("αλλαγή ραντεβού");return reply(choose(free(),`Βρήκα το ραντεβού σας ${spokenTime(mine.time)}${mine.name?", στο όνομα "+mine.name:""}. `));}
+      convo.q="confirm-cancel";convo.target=mine;
+      return reply(`Βρήκα ραντεβού ${relDay(mine.day)} ${spokenTime(mine.time)}${mine.name?", στο όνομα "+mine.name:""}. Να το ακυρώσω;`);
     }
-    if(/ραντεβου|κουρεμα|κουρευ|κενο|κλεισω|διαθεσιμ|ελευθερ/.test(t)) {
-      state="offered";reply(`Το διαθέσιμο ραντεβού για κούρεμα είναι ${when}. Να το κλείσω;`);return;
-    }
-    reply(state==="offered" ? `Δεν είμαι σίγουρος ότι σε κατάλαβα. Για ${when}, πες «ναι» για επιβεβαίωση ή «όχι».` :
-      "Μπορώ να σε βοηθήσω να κλείσεις κούρεμα. Πες μου «Έχεις κενό για κούρεμα;».");
+    const faq=f.faq?faqText(f):"";
+    const book=booking(f);
+    if(faq&&book)return reply(`${faq} ${book}`);
+    if(faq)return reply(`${faq} ${resumeQ()}`);
+    if(book)return reply(book);
+    if(q==="anything-else"&&f.affirm){convo.q=null;return reply("Πείτε μου, σας ακούω.");}
+    if(f.thanks)return reply(q==="confirm-slot"||q==="choose-slot"?`Παρακαλώ! ${resumeQ()}`:(convo.q="anything-else","Παρακαλώ! Μπορώ να σας βοηθήσω σε κάτι άλλο;"));
+    if(f.neg&&!q){convo.q="anything-else";return reply("Εντάξει. Μπορώ να σας βοηθήσω με κάτι άλλο;");}
+    if(f.greet)return reply(`Γεια σας! Μπορώ να σας κλείσω ραντεβού για ${svc()} ή να σας πω τιμή, διάρκεια και διεύθυνση. Τι θα θέλατε;`);
+    if(f.wait){convo.patient=true;return reply("Φυσικά, περιμένω.");}
+    if(f.repeat)return reply(convo.last||resumeQ());
+    convo.unknown++;
+    const hint=q==="confirm-slot"?`Να σας κρατήσω ${spokenTime(convo.pending)}; Πείτε «ναι» ή «άλλη ώρα».`
+      :q==="choose-slot"?`Ποια ώρα προτιμάτε; Έχω ${listSpoken(convo.choices)}.`
+      :"Μπορώ να σας κλείσω ραντεβού ή να σας πω την τιμή, τη διάρκεια και τη διεύθυνση. Τι θα θέλατε;";
+    const text=convo.unknown>=2?`Συγγνώμη, δυσκολεύομαι να σας καταλάβω. ${hint} Μπορείτε και να γράψετε την απάντησή σας κάτω από τη συνομιλία.`:`Συγγνώμη, δεν το έπιασα. ${hint}`;
+    convo.last=text;return {text};
   }
-  function abortMic() {
-    if(!active) return;
-    const old=active;active=null;old.abort();render();
+
+  /* ---------- Call engine ---------- */
+  const labels={idle:"Έτοιμο για κλήση",ring:"Κουδουνίζει…",speaking:"Μιλά η Écho",listening:"Σας ακούω…",waiting:"Ανοίγει το μικρόφωνο…",thinking:"Σκέφτεται…",paused:"Σε αναμονή",text:"Γράψτε την απάντησή σας",done:"Η κλήση ολοκληρώθηκε"};
+  function phase(v){
+    status=v;$("console").dataset.phase=v;$("phase").textContent=labels[v];
+    $("dial").hidden=!!call;$("hang").hidden=!call;$("barge").hidden=v!=="speaking";$("resume").hidden=v!=="paused";
+    const off=!call||v==="ring"||!!call?.closing;
+    $("words").disabled=off;$("textForm").querySelector("button").disabled=off;
   }
-  const errors={
-    "not-allowed":"Δεν δόθηκε άδεια μικροφώνου. Επίτρεψέ το στις ρυθμίσεις της σελίδας.",
-    "service-not-allowed":"Η υπηρεσία αναγνώρισης δεν επιτρέπεται από τον browser ή την πολιτική της συσκευής.",
-    "audio-capture":"Δεν βρέθηκε διαθέσιμο μικρόφωνο.",
-    "no-speech":"Δεν ακούστηκε ομιλία. Πάτησε πάλι «Μίλησε».",
-    "network":"Η υπηρεσία αναγνώρισης δεν απαντά. Έλεγξε τη σύνδεση ή δοκίμασε άλλο δίκτυο.",
-    "language-not-supported":"Η ελληνική αναγνώριση δεν υποστηρίζεται σε αυτή τη συσκευή."
-  };
-  $("mic").onclick=()=>{
-    if(active) {abortMic();status("micStatus","Η ακρόαση ακυρώθηκε.");return;}
-    if(!micAvailable || (state!=="booked" && !readySlot())) return;
-    silence();
-    let rec;
-    try {rec=new Recognition();} catch(err) {status("micStatus",`Δεν άνοιξε η υπηρεσία φωνής (${err.name}). Δοκίμασε με κείμενο.`,true);return;}
-    active=rec;render();rec.lang="el-GR";rec.interimResults=false;rec.continuous=false;
-    let heard="",failed=false;
-    status("micStatus","Ανοίγει το μικρόφωνο… Αν σου ζητηθεί, επίτρεψε τη χρήση του.");
-    rec.onstart=()=>{if(active===rec)status("micStatus","Ακούω… Μίλησε και κάνε μια μικρή παύση.");};
-    rec.onresult=e=>{
-      if(active!==rec) return;
-      heard=Array.from(e.results).filter(r=>r.isFinal).map(r=>r[0].transcript.trim()).join(" ").trim();
+  function caption(text,who){$("caption").textContent=text;$("caption").dataset.who=who||"";}
+  function line(who,text){
+    $("emptyTalk").hidden=true;const li=document.createElement("li"),b=document.createElement("b");
+    b.textContent=who==="user"?"Εσείς":"Écho";li.className=who;li.append(b,document.createTextNode(text));$("log").append(li);$("log").scrollTop=$("log").scrollHeight;
+  }
+  function releaseMic(){
+    if(!rec)return;
+    const r=rec;rec=null;r.onstart=r.onresult=r.onerror=r.onend=null;try{r.abort();}catch{}
+  }
+  function stopTurn(){
+    ++turn;clearTimeout(watchdog);clearTimeout(phaseTimer);
+    if(utter&&synth){utter=null;synth.cancel();}
+    if(MODE==="turn")releaseMic();
+    return turn;
+  }
+  const alive=token=>!!call&&token===turn;
+  function warn(text){$("warning").textContent=text;}
+  function end(){
+    if(!call)return;
+    stopTurn();releaseMic();clearInterval(timer);
+    if(audio){const ctx=audio;audio=null;ctx.close().catch(()=>{});}
+    if(call.result==="Σε εξέλιξη")call.result="Χωρίς κράτηση";
+    call=null;caption("","");phase("done");sync();
+  }
+  const speechText=t=>t.replace(/Écho/g,"Έκο").replace(/«|»/g,"");
+  function say(text,close=false){
+    if(!call)return;
+    const token=stopTurn();line("agent",text);call.closing=close;call.agentWords=norm(text).split(" ");
+    phase("speaking");
+    const parts=text.match(/[^.;!?]+[.;!?]*\s*/g)||[text];
+    let i=0;
+    const next=()=>{
+      if(!alive(token))return;
+      clearTimeout(watchdog);
+      if(i>=parts.length){utter=null;
+        if(close){phaseTimer=setTimeout(()=>{if(alive(token))end();},350);return;}
+        phaseTimer=setTimeout(()=>{if(alive(token))listen();},MODE==="turn"?250:450);return;}
+      const part=parts[i++].trim();if(!part){next();return;}
+      caption(part,"agent");
+      if(!synth||!window.SpeechSynthesisUtterance){watchdog=setTimeout(next,Math.min(6000,600+part.length*55));return;}
+      const u=new SpeechSynthesisUtterance(speechText(part));utter=u;u.lang="el-GR";if(greekVoice)u.voice=greekVoice;u.rate=1.04;
+      let started=false;
+      u.onstart=()=>{started=true;if(alive(token)){clearTimeout(watchdog);watchdog=setTimeout(next,Math.max(5000,part.length*120));}};
+      u.onend=()=>{if(utter===u)next();};
+      u.onerror=()=>{if(utter===u)next();};
+      watchdog=setTimeout(()=>{if(!started)next();},5000);
+      try{synth.resume();synth.speak(u);}catch{next();}
     };
-    rec.onerror=e=>{
-      if(active!==rec) return;
-      failed=true;status("micStatus",`${errors[e.error] || `Σφάλμα αναγνώρισης (${e.error}).`} Μπορείς επίσης να γράψεις παρακάτω.`,true);
+    next();
+  }
+  function heard(alts){
+    if(!call||call.closing)return;
+    const shown=alts[0].trim();if(!shown)return;
+    stopTurn();call.silence=0;line("user",shown);caption(shown,"user");phase("thinking");
+    const answer=respond(alts);
+    phaseTimer=setTimeout(()=>say(answer.text,answer.close),180);
+  }
+  function silence(){
+    if(!call||call.closing)return;
+    if(convo.patient){convo.patient=false;call.silence=0;listen();return;}
+    call.silence++;
+    if(call.silence>=3){pause("Η Écho περιμένει. Πάτα «Συνέχεια» όταν είσαι έτοιμος, ή γράψε την απάντησή σου.");return;}
+    say(call.silence===1?`Σας ακούω. ${resumeQ()}`:`Είστε ακόμη στη γραμμή; ${resumeQ()}`);
+  }
+  function pause(msg){
+    stopTurn();releaseMic();warn(msg);phase("paused");caption("","");
+  }
+  const micMessages={"not-allowed":"Δεν δόθηκε άδεια μικροφώνου.","service-not-allowed":"Ο browser δεν επιτρέπει την αναγνώριση ομιλίας.","audio-capture":"Δεν βρέθηκε μικρόφωνο.",network:"Δεν υπάρχει σύνδεση με την υπηρεσία αναγνώρισης ομιλίας του browser.",start:"Ο browser δεν ξεκίνησε το μικρόφωνο.",restarts:"Η αναγνώριση ομιλίας διακόπτεται συνεχώς."};
+  function micError(err){pause(`${micMessages[err]||"Η αναγνώριση ομιλίας διακόπηκε."} Πάτα «Συνέχεια» για νέα προσπάθεια ή γράψε την απάντησή σου.`);}
+  function alternatives(res){return Array.from({length:res.length},(_,j)=>res[j].transcript).filter(t=>t&&t.trim());}
+  // The microphone can pick up the end of the agent's own sentence and glue it in front of the caller's
+  // answer ("...σας βολεύει ναι"). Remove the longest leading run that appears verbatim in what was just said.
+  function stripEcho(text,bornDeaf){
+    const A=call?.agentWords;if(!A?.length)return text;
+    const words=text.trim().split(/\s+/).filter(x=>norm(x));const T=words.map(norm);
+    const inA=run=>{for(let i=0;i+run.length<=A.length;i++)if(run.every((x,j)=>A[i+j]===x))return true;return false;};
+    let k=0;for(let len=T.length;len>0;len--)if(inA(T.slice(0,len))){k=len;break;}
+    if(!k||(!bornDeaf&&k<3)||(k===T.length&&k<3))return words.join(" ");
+    return words.slice(k).join(" ");
+  }
+  function listen(){
+    if(!call||call.closing)return;
+    const token=stopTurn();caption("","user");
+    if(!Recognition){phase("text");return;}
+    phase("listening");
+    if(MODE==="stream"){
+      if(!rec)openStream();
+      watchdog=setTimeout(()=>{if(alive(token))silence();},10000);
+      return;
+    }
+    let r,finalAlts=null,interim="",err="";
+    try{
+      r=new Recognition();rec=r;r.lang="el-GR";r.continuous=false;r.interimResults=true;r.maxAlternatives=5;
+      r.onresult=e=>{
+        if(rec!==r||!alive(token))return;
+        for(let i=e.resultIndex;i<e.results.length;i++){
+          const res=e.results[i];
+          if(res.isFinal)finalAlts=alternatives(res);else interim=res[0].transcript;
+        }
+        if(finalAlts){finalAlts=finalAlts.map(t=>stripEcho(t,false)).filter(t=>t.trim());if(finalAlts.length){releaseMic();heard(finalAlts);return;}finalAlts=null;}
+        caption(interim,"user");clearTimeout(watchdog);
+        watchdog=setTimeout(()=>{if(alive(token)&&rec===r)try{r.stop();}catch{}},1600);
+      };
+      r.onerror=e=>{if(rec===r)err=e.error;};
+      r.onend=()=>{
+        if(rec!==r)return;rec=null;
+        if(!alive(token))return;
+        if(interim.trim())heard([interim]);
+        else if(err&&!["no-speech","aborted"].includes(err))micError(err);
+        else silence();
+      };
+      watchdog=setTimeout(()=>{if(alive(token)&&rec===r)try{r.stop();}catch{}},12000);
+      r.start();
+    }catch{micError("start");}
+  }
+  function openStream(){
+    if(!call||rec)return;
+    const r=new Recognition();rec=r;r.lang="el-GR";r.continuous=true;r.interimResults=true;r.maxAlternatives=5;
+    const done=new Set(),bornDeaf=new Map();let err="";
+    r.onresult=e=>{
+      if(rec!==r||!call)return;
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const res=e.results[i];
+        if(done.has(i))continue;
+        if(!bornDeaf.has(i))bornDeaf.set(i,status!=="listening");
+        if(!res.isFinal){
+          if(status==="listening"){const t=stripEcho(res[0].transcript,bornDeaf.get(i));if(t){caption(t,"user");clearTimeout(watchdog);const token=turn;watchdog=setTimeout(()=>{if(alive(token))silence();},10000);}}
+          continue;
+        }
+        done.add(i);
+        if(status!=="listening")continue;
+        const alts=alternatives(res).map(t=>stripEcho(t,bornDeaf.get(i))).filter(t=>t.trim());
+        if(alts.length)heard(alts);
+      }
     };
-    rec.onend=()=>{
-      if(active!==rec) return;
-      active=null;render();
-      if(failed) return;
-      if(!heard) {status("micStatus","Δεν αναγνωρίστηκε φράση. Δοκίμασε ξανά ή γράψε παρακάτω.",true);return;}
-      status("micStatus",idleMic);handle(heard,"Τι άκουσε ο browser");
+    r.onerror=e=>{if(rec===r)err=e.error;};
+    r.onend=()=>{
+      if(rec!==r)return;rec=null;
+      if(!call||call.closing)return;
+      if(err&&!["no-speech","aborted","network"].includes(err)){micError(err);return;}
+      if(++call.restarts>12){micError("restarts");return;}
+      setTimeout(()=>{if(call&&!rec&&status!=="paused")openStream();},120);
     };
-    try {rec.start();} catch(err) {active=null;render();status("micStatus",`Δεν ξεκίνησε η ακρόαση (${err.name}). Δοκίμασε ξανά ή γράψε παρακάτω.`,true);}
+    try{r.start();}catch{micError("start");}
+  }
+  function ring(){
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return 0;
+    const ctx=new Ctx();audio=ctx;ctx.resume().catch(()=>{});
+    const t0=ctx.currentTime+.05;
+    for(const [start,len] of [[0,1.0],[1.6,1.0]]){
+      for(const freq of [425,450]){
+        const o=ctx.createOscillator(),g=ctx.createGain(),t=t0+start;
+        o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.04);
+        g.gain.setValueAtTime(.045,t+len-.06);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+        o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+len+.02);
+      }
+    }
+    const click=ctx.createOscillator(),cg=ctx.createGain(),tc=t0+3.0;
+    click.type="square";click.frequency.value=180;cg.gain.setValueAtTime(.0001,tc);cg.gain.exponentialRampToValueAtTime(.03,tc+.01);cg.gain.exponentialRampToValueAtTime(.0001,tc+.07);
+    click.connect(cg);cg.connect(ctx.destination);click.start(tc);click.stop(tc+.08);
+    return 3200;
+  }
+  $("dial").onclick=()=>{
+    if(call)return;stopTurn();warn("");$("log").replaceChildren();$("emptyTalk").hidden=true;$("words").value="";$("sms").hidden=true;
+    call={biz:cfg.biz,start:Date.now(),result:"Σε εξέλιξη",silence:0,restarts:0,closing:false,topics:new Set(),agentWords:null};
+    convo={q:null,pending:null,choices:[],held:null,unknown:0,nameTries:0,last:"",moving:null,target:null,patient:false};
+    sessions.push(call);pickVoice();
+    if(!Recognition)warn("Ο browser δεν υποστηρίζει αναγνώριση ομιλίας. Θα απαντάς γράφοντας κάτω από τη συνομιλία.");
+    else if(LOCAL_FILE)warn("Τοπικό αρχείο: ο Chrome ζητά άδεια μικροφώνου μία φορά στην αρχή της κλήσης. Από το GitHub Pages δεν ζητείται ξανά.");
+    $("timer").textContent="00:00";timer=setInterval(()=>{if(call){const secs=Math.floor((Date.now()-call.start)/1000);$("timer").textContent=`${pad(Math.floor(secs/60))}:${pad(secs%60)}`;}},500);
+    phase("ring");caption("","");
+    let wait=0;try{wait=ring();}catch{wait=0;}
+    if(synth&&window.SpeechSynthesisUtterance){
+      const prime=new SpeechSynthesisUtterance(" ");prime.volume=0;try{synth.speak(prime);}catch{}
+    }
+    if(Recognition&&MODE==="stream")openStream();
+    const token=turn;phaseTimer=setTimeout(()=>{if(alive(token))say(greeting(cfg));},wait||600);
   };
-  $("form").onsubmit=e=>{
-    e.preventDefault();const text=$("words").value.trim();
-    if(!text || active) return;
-    $("words").value="";handle(text,"Τι έγραψες");
-  };
-  $("replay").onclick=()=>speak(lastReply);
-  $("reset").onclick=()=>{
-    abortMic();silence();state="ready";lastReply="";$("words").value="";$("dialog").replaceChildren();
-    status("micStatus",idleMic,!micAvailable);voiceInfo();render();
-  };
-  for(const id of ["day","time"]) $(id).addEventListener("input",()=>{
-    silence();lastReply="";status("micStatus",idleMic,!micAvailable);render();
-  });
-  if(voiceOut) synth.addEventListener("voiceschanged",voiceInfo);
-  window.addEventListener("pagehide",()=>{abortMic();silence();});
-  status("micStatus",idleMic,!micAvailable);voiceInfo();render();
+  $("hang").onclick=end;
+  $("barge").onclick=()=>{if(call&&status==="speaking")listen();};
+  $("resume").onclick=()=>{if(!call)return;call.silence=0;call.restarts=0;warn("");if(MODE==="stream")openStream();listen();};
+  $("textForm").onsubmit=e=>{e.preventDefault();const text=$("words").value.trim();if(call&&!call.closing&&status!=="ring"&&text){$("words").value="";heard([text]);}};
+  window.addEventListener("pagehide",end);
+  window.EchoStudio={classify,parseTime,spokenTime};
+  pickVoice();
+  let landing="home";
+  if(location.hash.startsWith("#demo=")){
+    try{
+      const raw=location.hash.slice(6);if(raw.length>3200)throw new Error();
+      const c=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(atob(raw.replaceAll("-","+").replaceAll("_","/")),x=>x.charCodeAt(0))));
+      const error=check(c);if(error)throw new Error(error);
+      cfg=Object.fromEntries(Object.keys(initial).map(k=>[k,c[k]]));landing="call";
+    }catch{landing="setup";}
+  }
+  loadDraft();go(landing);phase("idle");
+  if(landing==="setup")$("setupError").textContent="Ο σύνδεσμος έχει λήξει ή περιέχει μη έγκυρη ρύθμιση. Ρύθμισε ξανά τη δοκιμή.";
+})();
+
 </script>
-</body>
-</html>
+</body></html>
